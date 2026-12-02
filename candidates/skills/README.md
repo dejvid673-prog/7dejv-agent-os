@@ -8,3 +8,5 @@ Nie instalować ani nie traktować jako kanoniczne. Sześć pierwszych procedur 
 - [7dejv-shipment-reconciliation](09-logistics-procurement/7dejv-shipment-reconciliation/SKILL.md)
 - [7dejv-customer-case-triage](12-customer-education/7dejv-customer-case-triage/SKILL.md)
 - [7dejv-api-contract-drift](11-engineering-automation/7dejv-api-contract-drift/SKILL.md)
+
+- [7dejv-code-first-execution](11-engineering-automation/7dejv-code-first-execution/SKILL.md) - HOLD; offline evaluation only.
