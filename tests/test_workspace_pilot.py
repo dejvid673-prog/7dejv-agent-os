@@ -2,6 +2,7 @@ import json
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 import workspace_batch as b
@@ -40,4 +41,11 @@ class BatchTests(unittest.TestCase):
         r=p.build(Path(__file__).resolve().parents[1], self.root/"release")
         self.assertEqual(r["rows"],250)
         self.assertEqual(r["runtime_activation"],"UNVERIFIED")
+        with zipfile.ZipFile(r["archive"]) as z:
+            prefix="skills/7dejv-code-first-execution/"
+            self.assertIn(prefix+"scripts/capability_census.py",z.namelist())
+            self.assertIn(prefix+"evals/evals.json",z.namelist())
+            self.assertEqual(json.loads(z.read("plugin.json"))["version"],"0.1.1")
+        hashes=json.loads((self.root/"release"/"SOURCE-HASHES.json").read_text(encoding="utf-8"))
+        self.assertIn("scripts/capability_census.py",hashes)
         with self.assertRaises(ValueError): p.build(Path(__file__).resolve().parents[1],self.root/"release")
