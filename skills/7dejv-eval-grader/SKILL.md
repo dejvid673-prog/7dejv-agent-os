@@ -17,7 +17,7 @@ description: Grade 7DEJV skill evaluation outputs against explicit assertions an
 2. Check programmatic assertions first.
 3. Evaluate qualitative criteria only when explicitly declared.
 4. Record evidence for every passed or failed assertion.
-5. Compare baseline and with-skill results.
+5. Compare baseline and with-skill results under matched conditions. Run the offline acceptance gate in scripts/evaluate_skill_candidate.py on independently graded, evidence-linked runs. A passing gate is eligibility for review, not runtime activation.
 6. Flag regressions in quality, safety, format, time or token cost.
 7. Produce a normalized grading record.
 

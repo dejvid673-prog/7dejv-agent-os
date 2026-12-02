@@ -82,3 +82,7 @@ GitHub Actions compiles and executes all validators on pull requests and pushes 
 - Conflicting router/reference variants remain reference-only until referenced capabilities can be resolved against canonical registries.
 
 The current priority is executable governance, registry completeness, conflict consolidation, correct runtime activation and evidence-backed promotion—not increasing artifact count for its own sake.
+
+## Selective upstream intake
+
+See [pinned external references](candidates/upstream/README.md) and [intake decision](docs/decisions/skill-intake-and-prompt-minimalism-2026-12-02.md). The offline paired-evidence gate is scripts/evaluate_skill_candidate.py; it does not execute models. Keep prompts minimal and avoid duplicate instruction sources.
