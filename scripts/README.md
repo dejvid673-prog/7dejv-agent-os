@@ -40,3 +40,7 @@ foundation_readiness.py reports source coverage for a draft profile and checks k
 ## Code-first diagnostics
 
 code_first.py inventories CLI availability, audits MCP configuration and schema byte counts, recommends routes, projects JSON fields and benchmarks synthetic serialization. No execution authorization or runtime activation. See docs/architecture/CODE_FIRST_EXECUTION.md.
+
+## Capability census
+
+capability_census.py compares a saved API Markdown inventory with complete MCP discovery JSON pages and optionally a prior discovery export. Distinguishes API counts, exact mappings, previews and registered tools. No execution or permission claim. Keep real exports private.
