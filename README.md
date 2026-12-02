@@ -39,3 +39,7 @@ Kanoniczna definicja nie oznacza aktywacji. Runtime ma własny mechanizm odkrywa
 GitHub Actions uruchamia walidatory rejestrów, archiwum, domen, kandydatów i testy jednostkowe. Lokalnie: python -m unittest discover -s tests -v oraz skrypty validate_* opisane w scripts/README.md. Wynik statyczny nie dowodzi przewagi w rzeczywistych zadaniach.
 
 [Polityka pozyskiwania Skills](docs/decisions/skill-intake-and-prompt-minimalism-2026-12-02.md) · [Decyzja o organizacji domen](docs/decisions/skill-domains-2026-12-02.md).
+
+## Wspólny fundament wykonawczy
+
+[Architektura kontraktów](docs/architecture/OPERATING_FOUNDATION.md) · [Mapowanie na Hermes](docs/architecture/HERMES_RUNTIME_MAPPING.md) · [Uprawnienia](policies/runtime-access.md) · [Routing modeli](policies/model-routing.md) · [Przykłady offline](templates/foundation/README.md). Nie powielamy natywnej kolejki Hermes Kanban. Fabryka tworzy wyłącznie profile DRAFT; wszystkie integracje wymagają osobnej walidacji runtime.

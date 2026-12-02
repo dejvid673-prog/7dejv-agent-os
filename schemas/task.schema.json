@@ -4,19 +4,213 @@
   "title": "7DEJV Agent Task",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "status", "owner", "repository", "branch", "goal", "scope", "acceptance_criteria", "evidence"],
+  "required": [
+    "id",
+    "title",
+    "status",
+    "owner",
+    "repository",
+    "branch",
+    "goal",
+    "scope",
+    "acceptance_criteria",
+    "evidence"
+  ],
   "properties": {
-    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
-    "title": {"type": "string", "minLength": 1},
-    "status": {"enum": ["BACKLOG", "CLAIMED", "IN_PROGRESS", "VERIFY", "PASSED", "DONE", "BLOCKED"]},
-    "owner": {"type": ["string", "null"]},
-    "repository": {"type": "string", "minLength": 1},
-    "branch": {"type": ["string", "null"]},
-    "goal": {"type": "string", "minLength": 1},
-    "scope": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-    "acceptance_criteria": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-    "evidence": {"type": "array", "items": {"type": "string"}},
-    "blocked_reason": {"type": ["string", "null"]},
-    "handoff_to": {"type": ["string", "null"]}
-  }
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "BACKLOG",
+        "CLAIMED",
+        "IN_PROGRESS",
+        "VERIFY",
+        "PASSED",
+        "DONE",
+        "BLOCKED"
+      ]
+    },
+    "owner": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1
+    },
+    "branch": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocked_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "handoff_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contract_version": {
+      "enum": [
+        2
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "priority": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2"
+      ]
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "capability_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "resource_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "max_cost_minor",
+        "max_tokens",
+        "max_runtime_seconds",
+        "max_attempts"
+      ],
+      "properties": {
+        "currency": {
+          "enum": [
+            "PLN",
+            "USD",
+            "EUR"
+          ]
+        },
+        "max_cost_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_runtime_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "contract_version"
+        ],
+        "properties": {
+          "contract_version": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "contract_version",
+          "revision",
+          "priority",
+          "depends_on",
+          "capability_ids",
+          "resource_scope",
+          "budget"
+        ],
+        "properties": {
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "scope": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  ]
 }

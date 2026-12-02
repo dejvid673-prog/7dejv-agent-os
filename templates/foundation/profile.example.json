@@ -1,0 +1,25 @@
+{
+  "contract_version": 1,
+  "profile_id": "fixture-worker",
+  "role_id": "hermes",
+  "state": "DRAFT",
+  "capability_ids": [
+    "task-routing"
+  ],
+  "skill_ids": [
+    "7dejv-catalog-router"
+  ],
+  "tool_grants": [
+    "repository:inspect",
+    "native-kanban:prepare-task"
+  ],
+  "budget": {
+    "currency": "PLN",
+    "max_cost_minor": 0,
+    "max_tokens": 12000,
+    "max_runtime_seconds": 600,
+    "max_attempts": 2
+  },
+  "model_policy": "deterministic-first",
+  "runtime_activation": "UNVERIFIED"
+}

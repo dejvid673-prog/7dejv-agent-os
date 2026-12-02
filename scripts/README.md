@@ -30,3 +30,7 @@ The GitHub Actions workflow `.github/workflows/repository-quality.yml` compiles 
 - Add tests/fixtures before materially broadening detection rules.
 
 The domain validator checks canonical paths, capability coverage and removal of the standalone prompt layer. Use registry/skills.json for portable source paths, not hardcoded old paths.
+
+## Operating foundation
+
+foundation_contracts.py checks v2 task envelopes, dependency graphs, draft profiles, offline action plans and review records. It can generate a draft profile using existing capability and Skill IDs. No model/tool execution or native state change. See templates/foundation/README.md for synthetic examples. The validate_foundation.py CI check validates the registry and examples; unit tests exercise negative paths.

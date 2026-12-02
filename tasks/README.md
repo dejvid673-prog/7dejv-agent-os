@@ -40,3 +40,7 @@ A handoff must state:
 - new owner when known.
 
 Completion claims without evidence remain `VERIFY` or `HOLD`; they do not become `DONE` automatically.
+
+## V2 operating contract
+
+New tasks use contract_version 2: revision, priority, dependencies, capability IDs, explicit resource scope and budget. V1 historical records remain compatible with the original schema. The offline checks in scripts/foundation_contracts.py require v2. Native Hermes Kanban is the operational queue; this directory does not hold a second live task board. Task/result digest, independent review and per-criterion evidence are required before the offline review gate. Actual evidence authenticity and authorization must be verified before native completion. See docs/architecture/HERMES_RUNTIME_MAPPING.md.

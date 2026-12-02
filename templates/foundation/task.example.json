@@ -1,0 +1,33 @@
+{
+  "id": "fixture-task",
+  "title": "Example contract audit",
+  "status": "IN_PROGRESS",
+  "owner": "fixture-worker",
+  "repository": "example/repository",
+  "branch": "fixture/audit",
+  "goal": "Inspect an example contract without changes",
+  "scope": [
+    "inspect sample metadata"
+  ],
+  "acceptance_criteria": [
+    "Document fixture check"
+  ],
+  "evidence": [],
+  "contract_version": 2,
+  "revision": 1,
+  "priority": "P0",
+  "depends_on": [],
+  "capability_ids": [
+    "task-routing"
+  ],
+  "resource_scope": [
+    "repo:example/repository"
+  ],
+  "budget": {
+    "currency": "PLN",
+    "max_cost_minor": 0,
+    "max_tokens": 12000,
+    "max_runtime_seconds": 600,
+    "max_attempts": 2
+  }
+}
