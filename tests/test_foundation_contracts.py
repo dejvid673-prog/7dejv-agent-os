@@ -35,7 +35,7 @@ class FoundationTests(unittest.TestCase):
         t=task();t["acceptance_criteria"]*=2
         with self.assertRaises(ContractError):check_task(t)
     def test_graph(self):
-        t=task();p=task();p["id"]="parent";p["status"]="DONE";t["depends_on"]=["parent"]
+        t=task();p=task();p["id"]="parent";p["status"]="DONE";p["evidence"]=["fixture://evidence"];t["depends_on"]=["parent"]
         self.assertEqual(len(check_graph([t,p])),2)
     def test_graph_unfinished(self):
         t=task();p=task();p["id"]="parent";p["status"]="BACKLOG";t["depends_on"]=["parent"]

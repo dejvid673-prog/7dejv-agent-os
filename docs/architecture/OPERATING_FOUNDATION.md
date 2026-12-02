@@ -11,6 +11,7 @@ Keep one control-plane repository; keep private operational data outside public 
 - schemas/agent-profile.schema.json: design-only agent instance; role and capability IDs come from the existing capability map, canonical Skill IDs from the existing registry.
 - registry/tool-contracts.json: proposed logical operations and role eligibility. No actual integrations, credentials or endpoints are asserted.
 - schemas/knowledge-record.schema.json and schemas/decision-record.schema.json: versioned private knowledge/decision exchange formats; no private records are committed.
+- scripts/foundation_readiness.py: profile source coverage and dated knowledge/decision record checks; no publication or approval authority.
 - scripts/foundation_contracts.py: deterministic offline factory, task/graph checks, action-plan gate and review-record check. This is not a full JSON Schema validator or runtime authorization engine.
 
 ## Lifecycle

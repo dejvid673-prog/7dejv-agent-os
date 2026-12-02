@@ -76,6 +76,7 @@ def check_task(task,root=ROOT):
     if "handoff_to" in task:need(task["handoff_to"] is None or identifier(task["handoff_to"]),"invalid handoff")
     for k in ("scope","acceptance_criteria","resource_scope"):need(strings(task[k],1),"invalid "+k)
     need(strings(task["evidence"]),"invalid evidence references")
+    if task["status"] in ("PASSED","DONE"):need(bool(task["evidence"]),"passed or done task needs evidence references")
     need(strings(task["depends_on"],ids=True) and task["id"] not in task["depends_on"],"invalid dependencies")
     _,caps,_,_=catalogs(root)
     need(strings(task["capability_ids"],1,True) and set(task["capability_ids"])<=set(caps),"unknown capability")
@@ -112,7 +113,7 @@ def check_transition(old,new,review_eligible=False,release=False):
 def check_profile(p,root=ROOT):
     exact_fields(p,("contract_version","profile_id","role_id","state","capability_ids","skill_ids","tool_grants","budget","model_policy","runtime_activation"))
     roles,caps,skills,tools=catalogs(root)
-    need(p["contract_version"]==1 and identifier(p["profile_id"]),"invalid profile")
+    need(type(p["contract_version"]) is int and p["contract_version"]==1 and identifier(p["profile_id"]),"invalid profile")
     need(p["state"]=="DRAFT" and p["runtime_activation"]=="UNVERIFIED","profile is design only")
     need(p["role_id"] in roles and p["model_policy"]=="deterministic-first","unknown role or model policy")
     need(strings(p["capability_ids"],1,True) and set(p["capability_ids"])<=set(caps),"unknown capability")

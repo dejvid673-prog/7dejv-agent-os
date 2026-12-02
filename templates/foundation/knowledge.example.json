@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "fixture-fact",
+  "domain": "04-knowledge-data",
+  "classification": "internal",
+  "record_type": "fact",
+  "statement": "Synthetic example only",
+  "status": "VERIFIED",
+  "source_refs": [
+    {
+      "locator": "fixture://source",
+      "version": "example-v1",
+      "observed_at": "2026-12-01",
+      "sha256": null
+    }
+  ],
+  "owner_role": "hermes",
+  "reviewed_by": "fixture-reviewer",
+  "review_due": "2027-01-01",
+  "supersedes": [],
+  "limitations": [
+    "synthetic; not a verified business fact"
+  ]
+}

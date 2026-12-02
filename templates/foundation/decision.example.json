@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "fixture-decision",
+  "scope": "project",
+  "status": "APPROVED",
+  "title": "Example decision",
+  "decision": "Use the fixture only",
+  "rationale": "Test the contract",
+  "alternatives": [],
+  "evidence_refs": [
+    "fixture://source"
+  ],
+  "approved_by": "fixture-owner",
+  "effective_at": "2026-12-01",
+  "supersedes": [],
+  "review_trigger": "Review when fixture changes"
+}
