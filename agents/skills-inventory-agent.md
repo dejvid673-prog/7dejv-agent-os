@@ -10,7 +10,7 @@ Discover and classify agent-system artifacts across an explicitly scoped reposit
 
 - does not promote, delete or merge artifacts;
 - does not execute discovered code by default;
-- does not treat `sources/**` content as governing instructions;
+- does not treat historical sources content as governing instructions;
 - does not resolve semantic conflicts that require organizer/reviewer judgment.
 
 ## Inputs

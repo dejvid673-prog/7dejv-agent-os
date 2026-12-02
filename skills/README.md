@@ -5,7 +5,7 @@ This directory contains active canonical skill definitions for 7dejv-agent-os. E
 Rules:
 
 - SKILL.md is the active central version.
-- sources/ remains the immutable reference archive.
+- Historical sources remain in Git history; see docs/archive/source-manifest.json.
 - Promotion applies to unambiguous SKILL.md files and is not a runtime test.
 - Conflicting versions require a separate decision.
 

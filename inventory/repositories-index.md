@@ -1,6 +1,6 @@
 # Repositories Index
 
-Snapshot: 2026-10-08
+Snapshot: 2026-12-02
 Owner: `dejvid673-prog`
 Source: current GitHub repository inventory.
 Machine-readable source: `registry/repositories.json`.
@@ -15,7 +15,7 @@ There are 21 repositories in scope at this snapshot. Registry status is not a cl
 
 ### primary-migration-source
 
-- `7dejv-skills-prompts`
+- `7dejv-skills-prompts` — status: `review` (private migration staging; no new shared canonical definitions)
 - `7dejv-ai-command-center`
 - `7dejv.os`
 - `7dejv-staw-expert`

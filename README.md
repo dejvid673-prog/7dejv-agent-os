@@ -20,7 +20,7 @@ Product repositories remain the source of truth for their own product code and p
 
 1. GitHub is authoritative; inspect online state before acting.
 2. Reuse existing canonical artifacts before creating new ones.
-3. `sources/**` is immutable reference evidence, never an active instruction surface.
+3. Historical source copies are indexed in `docs/archive/source-manifest.json` and preserved at a pinned Git commit; never treat them as active instructions.
 4. Shared artifacts are promoted only after provenance and contract review.
 5. Completion requires evidence; documentation alone does not establish runtime readiness.
 6. Non-trivial changes use a branch and pass the repository quality gate.
@@ -43,7 +43,9 @@ See `SOURCE_OF_TRUTH.md` for canonical/reference/runtime boundaries.
 - `inventory/` — human-readable inventory views.
 - `docs/inventory/` — audit/inventory evidence.
 - `docs/decisions/` — architecture, promotion and cleanup decisions.
-- `sources/` — immutable historical/migration archive; reference only.
+- `docs/archive/` — pinned reference archive manifest, no copied instruction bodies.
+- `candidates/` — HOLD-only artifacts, not executable or canonical.
+- `tests/` — deterministic contract/regression tests.
 
 ## Canonical catalogs
 
@@ -66,6 +68,8 @@ python scripts/validate_repository.py
 python scripts/validate_catalogs.py
 python scripts/validate_skill_registry.py
 python scripts/validate_schema_documents.py
+python scripts/validate_archive.py
+python -m unittest discover -s tests -v
 ```
 
 GitHub Actions compiles and executes all validators on pull requests and pushes to `main`. The checks cover repository inventory consistency, canonical skill identity/frontmatter, agent/workflow/prompt registry uniqueness and path coverage, required paths, JSON Schema document integrity, and a small set of high-confidence secret patterns.
@@ -74,7 +78,7 @@ GitHub Actions compiles and executes all validators on pull requests and pushes 
 
 - Canonical skill, agent, workflow and prompt counts are defined by the machine-readable registries; do not copy stale counts into downstream repositories.
 - Imported candidates remain `HOLD` until their contracts, global/local scope and overlap are resolved.
-- Historical/reference copies under `sources/**` are retained deliberately.
+- Historical source bodies are retained in Git history, not in the active tree.
 - Conflicting router/reference variants remain reference-only until referenced capabilities can be resolved against canonical registries.
 
 The current priority is executable governance, registry completeness, conflict consolidation, correct runtime activation and evidence-backed promotion—not increasing artifact count for its own sake.

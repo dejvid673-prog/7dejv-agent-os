@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic static validation for the canonical 7DEJV agent OS repository.
 
-The validator intentionally ignores sources/** as an active instruction surface.
+The validator checks the current tree; historical source bodies are absent.
 It uses only the Python standard library so it can run on a clean GitHub Actions runner.
 """
 
@@ -24,7 +24,7 @@ SECRET_PATTERNS = {
     "aws-access-key": re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
 }
 TEXT_SUFFIXES = {".md", ".json", ".yaml", ".yml", ".py", ".txt", ".toml"}
-SKIP_DIRS = {".git", "sources", "__pycache__"}
+SKIP_DIRS = {".git", "__pycache__"}
 
 
 def error(message: str) -> None:
@@ -181,7 +181,9 @@ def validate_required_paths() -> None:
         "scripts",
         "inventory",
         "docs",
-        "sources",
+        "docs/archive/source-manifest.json",
+        "candidates",
+        "tests",
     ]
     for rel in required:
         if not (ROOT / rel).exists():

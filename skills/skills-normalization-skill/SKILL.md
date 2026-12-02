@@ -43,7 +43,7 @@ Return:
 ## Limits and stop conditions
 
 - Never classify artifacts as duplicates from similar names alone.
-- Never delete `sources/**` solely because a canonical copy exists.
+- Preserve historical evidence using the pinned source manifest; do not reintroduce duplicate bodies.
 - Stop destructive cleanup when replacement, provenance, ownership or rollback evidence is incomplete.
 - Return `HOLD` for ambiguous equivalence/scope/provenance.
 - Return `BLOCKED` if cleanup could remove the only known copy, destroy provenance or overwrite conflicting work.

@@ -20,7 +20,7 @@
 
 Canonical active definitions live in first-class directories such as `agents/`, `skills/`, `workflows/`, `prompts/`, `registry/` and `policies/`.
 
-`sources/**` is an immutable migration/reference archive. It preserves provenance and historical evidence. Content under `sources/**` must not be treated as an active instruction source and must not be deleted merely because an identical canonical copy exists.
+Historical source copies are indexed in `docs/archive/source-manifest.json` and recoverable from a pinned Git commit. They are not active instructions. Candidates are HOLD-only until reviewed.
 
 Product repositories may keep local usage documentation, compatibility stubs and product-specific instructions. They are not the source of truth for shared 7DEJV agents, skills or workflows.
 
@@ -60,7 +60,7 @@ A deletion or promotion requires:
 4. migration or cleanup decision in `docs/decisions/`;
 5. updated registry/inventory where applicable.
 
-Identical content in `sources/**` and a canonical directory is expected provenance preservation, not an automatic duplicate.
+The archive manifest preserves provenance without keeping duplicate file bodies in the live tree. A new copy requires a justified purpose.
 
 ## Evidence rule
 

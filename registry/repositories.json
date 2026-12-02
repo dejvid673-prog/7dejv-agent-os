@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-10-08",
+  "snapshot_date": "2026-12-02",
   "owner": "dejvid673-prog",
   "repositories": [
     {
@@ -13,7 +13,7 @@
     {
       "name": "7dejv-skills-prompts",
       "visibility": "private",
-      "status": "active",
+      "status": "review",
       "classification": "primary-migration-source",
       "default_branch": "main"
     },

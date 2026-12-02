@@ -38,4 +38,4 @@ INVENTORY
 
 ## Evidence
 
-A normalization result must identify source and canonical paths, refs/SHAs where available, classification rationale, actual changes, validation evidence and unresolved conflicts. Identical copies under `sources/**` are intentional provenance unless a separate decision proves otherwise.
+A normalization result must identify source and canonical paths, refs/SHAs where available, classification rationale, actual changes, validation evidence and unresolved conflicts. Preserve provenance via the archive manifest, not duplicate bodies.
