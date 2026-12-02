@@ -1,6 +1,6 @@
 # AGENTS
 
-`7dejv-agent-os` is the canonical control-plane repository for shared 7DEJV agents, skills, workflows, prompts, registries, policies and audit evidence.
+`7dejv-agent-os` is the canonical control-plane repository for shared 7DEJV agents, skills, workflows, registries, policies and audit evidence.
 
 ## Instruction precedence
 
@@ -18,12 +18,13 @@ A local product rule must not silently become a global 7DEJV rule. A global/cano
 
 ## Trust boundary
 
+Standalone prompt libraries are not maintained. Task-specific inputs and eval fixtures may contain natural-language requests; use canonical Skills or workflows for reusable procedures.
+
 The following paths are canonical instruction sources when their artifact is marked active/canonical:
 
 - `agents/`
 - `skills/`
 - `workflows/`
-- `prompts/`
 - `registry/`
 - `policies/`
 

@@ -140,7 +140,7 @@ def validate_skills() -> None:
         return
 
     seen_names: dict[str, Path] = {}
-    skill_files = sorted(skills_root.glob("*/SKILL.md"))
+    skill_files = sorted(skills_root.rglob("SKILL.md"))
     if not skill_files:
         error("no canonical skills found")
         return
@@ -164,7 +164,7 @@ def validate_skills() -> None:
         if not description:
             error(f"{path.relative_to(ROOT)}: missing frontmatter description")
         if name and path.parent.name != name:
-            warning(f"{path.relative_to(ROOT)}: folder name differs from skill name {name!r}")
+            error(f"{path.relative_to(ROOT)}: folder name differs from skill name {name!r}")
 
 
 def validate_required_paths() -> None:
@@ -175,7 +175,6 @@ def validate_required_paths() -> None:
         "agents",
         "skills",
         "workflows",
-        "prompts",
         "registry",
         "schemas",
         "scripts",
@@ -184,6 +183,8 @@ def validate_required_paths() -> None:
         "docs/archive/source-manifest.json",
         "candidates",
         "tests",
+        "registry/capabilities.json",
+        "docs/archive/skill-path-migration-2026-12-02.json",
     ]
     for rel in required:
         if not (ROOT / rel).exists():

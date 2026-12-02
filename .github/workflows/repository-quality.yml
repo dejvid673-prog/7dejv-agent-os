@@ -29,7 +29,7 @@ jobs:
       - name: Validate repository
         run: python scripts/validate_repository.py
 
-      - name: Validate canonical agent, workflow and prompt catalogs
+      - name: Validate canonical agent and workflow catalogs
         run: python scripts/validate_catalogs.py
 
       - name: Validate canonical skill registry
@@ -43,6 +43,9 @@ jobs:
 
       - name: Validate upstream candidate registry
         run: python scripts/validate_upstream_registry.py
+
+      - name: Validate skill domains and capability map
+        run: python scripts/validate_skill_domains.py
 
       - name: Run deterministic regression tests
         run: python -m unittest discover -s tests -v

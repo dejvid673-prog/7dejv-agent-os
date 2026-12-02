@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate registry/skills.json against canonical skills/*/SKILL.md files."""
+"""Validate registry/skills.json against canonical skills/<domain>/<skill>/SKILL.md files."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ for index, entry in enumerate(entries):
 
 actual_paths = {
     str(path.relative_to(ROOT)).replace("\\", "/")
-    for path in (ROOT / "skills").glob("*/SKILL.md")
+    for path in (ROOT / "skills").rglob("SKILL.md")
 }
 for rel_path in sorted(actual_paths - seen_paths):
     errors.append(f"unregistered canonical skill: {rel_path}")
