@@ -12,7 +12,7 @@ description: Detect overlapping responsibilities, duplicated ownership and missi
 - ownership rules.
 
 ## Procedure
-1. Extract responsibilities, inputs, outputs, stages and tools for every agent.
+1. Compare registry metadata and stage ownership first; inspect full profiles only for unresolved overlap or missing evidence.
 2. Compare responsibility and stage overlap.
 3. Distinguish valid collaboration from duplicate ownership.
 4. Detect stages with zero or multiple primary owners.
