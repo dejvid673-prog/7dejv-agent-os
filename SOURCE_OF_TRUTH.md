@@ -5,7 +5,6 @@
 - agents;
 - skills;
 - workflows;
-- prompts;
 - registries and policies;
 - agent-artifact inventory and audit evidence.
 
@@ -18,7 +17,7 @@
 
 ## Canonical vs reference
 
-Canonical active definitions live in first-class directories such as `agents/`, `skills/`, `workflows/`, `prompts/`, `registry/` and `policies/`.
+Canonical active definitions live in first-class directories such as `agents/`, `skills/`, `workflows/`, `registry/` and `policies/`.
 
 Historical source copies are indexed in `docs/archive/source-manifest.json` and recoverable from a pinned Git commit. They are not active instructions. Candidates are HOLD-only until reviewed.
 

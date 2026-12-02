@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "bad7264b22273afed75ccc637fbd247ec694c544",
+  "status": "REPOSITORY_PATHS_MIGRATED_RUNTIME_UNVERIFIED",
+  "moves": [
+    {
+      "name": "7dejv-agent-contract-builder",
+      "old_path": "skills/7dejv-agent-contract-builder/SKILL.md",
+      "new_path": "skills/01-orchestration/7dejv-agent-contract-builder/SKILL.md"
+    },
+    {
+      "name": "7dejv-agent-overlap-detector",
+      "old_path": "skills/7dejv-agent-overlap-detector/SKILL.md",
+      "new_path": "skills/01-orchestration/7dejv-agent-overlap-detector/SKILL.md"
+    },
+    {
+      "name": "7dejv-composition-evidence-skill",
+      "old_path": "skills/7dejv-composition-evidence-skill/SKILL.md",
+      "new_path": "skills/05-science-rd/7dejv-composition-evidence-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-dosage-test-planning-skill",
+      "old_path": "skills/7dejv-dosage-test-planning-skill/SKILL.md",
+      "new_path": "skills/05-science-rd/7dejv-dosage-test-planning-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-eval-generator",
+      "old_path": "skills/7dejv-eval-generator/SKILL.md",
+      "new_path": "skills/02-quality-evaluation/7dejv-eval-generator/SKILL.md"
+    },
+    {
+      "name": "7dejv-eval-grader",
+      "old_path": "skills/7dejv-eval-grader/SKILL.md",
+      "new_path": "skills/02-quality-evaluation/7dejv-eval-grader/SKILL.md"
+    },
+    {
+      "name": "7dejv-external-dependency-auditor",
+      "old_path": "skills/7dejv-external-dependency-auditor/SKILL.md",
+      "new_path": "skills/03-security-compliance/7dejv-external-dependency-auditor/SKILL.md"
+    },
+    {
+      "name": "7dejv-formulation-brief-skill",
+      "old_path": "skills/7dejv-formulation-brief-skill/SKILL.md",
+      "new_path": "skills/05-science-rd/7dejv-formulation-brief-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-json-schema-hardener",
+      "old_path": "skills/7dejv-json-schema-hardener/SKILL.md",
+      "new_path": "skills/04-knowledge-data/7dejv-json-schema-hardener/SKILL.md"
+    },
+    {
+      "name": "7dejv-label-a6-mono-skill",
+      "old_path": "skills/7dejv-label-a6-mono-skill/SKILL.md",
+      "new_path": "skills/06-product-design/7dejv-label-a6-mono-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-label-front-skill",
+      "old_path": "skills/7dejv-label-front-skill/SKILL.md",
+      "new_path": "skills/06-product-design/7dejv-label-front-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-market-research-skill",
+      "old_path": "skills/7dejv-market-research-skill/SKILL.md",
+      "new_path": "skills/07-sales-marketing/7dejv-market-research-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-offer-analysis-skill",
+      "old_path": "skills/7dejv-offer-analysis-skill/SKILL.md",
+      "new_path": "skills/07-sales-marketing/7dejv-offer-analysis-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-product-copy-skill",
+      "old_path": "skills/7dejv-product-copy-skill/SKILL.md",
+      "new_path": "skills/07-sales-marketing/7dejv-product-copy-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-product-data-contract-validator",
+      "old_path": "skills/7dejv-product-data-contract-validator/SKILL.md",
+      "new_path": "skills/04-knowledge-data/7dejv-product-data-contract-validator/SKILL.md"
+    },
+    {
+      "name": "7dejv-product-naming-skill",
+      "old_path": "skills/7dejv-product-naming-skill/SKILL.md",
+      "new_path": "skills/06-product-design/7dejv-product-naming-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-product-pipeline-router",
+      "old_path": "skills/7dejv-product-pipeline-router/SKILL.md",
+      "new_path": "skills/06-product-design/7dejv-product-pipeline-router/SKILL.md"
+    },
+    {
+      "name": "7dejv-product-release-audit-skill",
+      "old_path": "skills/7dejv-product-release-audit-skill/SKILL.md",
+      "new_path": "skills/06-product-design/7dejv-product-release-audit-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-prompt-injection-defense",
+      "old_path": "skills/7dejv-prompt-injection-defense/SKILL.md",
+      "new_path": "skills/03-security-compliance/7dejv-prompt-injection-defense/SKILL.md"
+    },
+    {
+      "name": "7dejv-readiness-status-calculator",
+      "old_path": "skills/7dejv-readiness-status-calculator/SKILL.md",
+      "new_path": "skills/02-quality-evaluation/7dejv-readiness-status-calculator/SKILL.md"
+    },
+    {
+      "name": "7dejv-repo-index-generator",
+      "old_path": "skills/7dejv-repo-index-generator/SKILL.md",
+      "new_path": "skills/02-quality-evaluation/7dejv-repo-index-generator/SKILL.md"
+    },
+    {
+      "name": "7dejv-repository-quality-audit-skill",
+      "old_path": "skills/7dejv-repository-quality-audit-skill/SKILL.md",
+      "new_path": "skills/02-quality-evaluation/7dejv-repository-quality-audit-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-secret-scanner",
+      "old_path": "skills/7dejv-secret-scanner/SKILL.md",
+      "new_path": "skills/03-security-compliance/7dejv-secret-scanner/SKILL.md"
+    },
+    {
+      "name": "7dejv-skill-contract-builder",
+      "old_path": "skills/7dejv-skill-contract-builder/SKILL.md",
+      "new_path": "skills/02-quality-evaluation/7dejv-skill-contract-builder/SKILL.md"
+    },
+    {
+      "name": "7dejv-skill-factory",
+      "old_path": "skills/7dejv-skill-factory/SKILL.md",
+      "new_path": "skills/02-quality-evaluation/7dejv-skill-factory/SKILL.md"
+    },
+    {
+      "name": "7dejv-skill-linter",
+      "old_path": "skills/7dejv-skill-linter/SKILL.md",
+      "new_path": "skills/02-quality-evaluation/7dejv-skill-linter/SKILL.md"
+    },
+    {
+      "name": "7dejv-stage-registry-builder",
+      "old_path": "skills/7dejv-stage-registry-builder/SKILL.md",
+      "new_path": "skills/01-orchestration/7dejv-stage-registry-builder/SKILL.md"
+    },
+    {
+      "name": "airtable-cli",
+      "old_path": "skills/airtable-cli/SKILL.md",
+      "new_path": "skills/04-knowledge-data/airtable-cli/SKILL.md"
+    },
+    {
+      "name": "airtable-filters",
+      "old_path": "skills/airtable-filters/SKILL.md",
+      "new_path": "skills/04-knowledge-data/airtable-filters/SKILL.md"
+    },
+    {
+      "name": "airtable-overview",
+      "old_path": "skills/airtable-overview/SKILL.md",
+      "new_path": "skills/04-knowledge-data/airtable-overview/SKILL.md"
+    },
+    {
+      "name": "repository-inventory-skill",
+      "old_path": "skills/repository-inventory-skill/SKILL.md",
+      "new_path": "skills/01-orchestration/repository-inventory-skill/SKILL.md"
+    },
+    {
+      "name": "skills-normalization-skill",
+      "old_path": "skills/skills-normalization-skill/SKILL.md",
+      "new_path": "skills/01-orchestration/skills-normalization-skill/SKILL.md"
+    },
+    {
+      "name": "7dejv-catalog-router",
+      "old_path": "skills/7dejv-catalog-router/SKILL.md",
+      "new_path": "skills/01-orchestration/7dejv-catalog-router/SKILL.md"
+    }
+  ],
+  "removed_prompt_paths": [
+    "prompts/inventory-prompt.md",
+    "prompts/normalization-prompt.md",
+    "registry/prompts.json",
+    "schemas/prompts-registry.schema.json"
+  ]
+}

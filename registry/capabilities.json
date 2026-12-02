@@ -1,0 +1,899 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-02",
+  "domains": [
+    {
+      "id": "01-orchestration",
+      "title": "Koordynacja agentów",
+      "scope": "Routing, odpowiedzialność, planowanie, utrzymanie katalogu."
+    },
+    {
+      "id": "02-quality-evaluation",
+      "title": "Jakość i ewaluacje",
+      "scope": "Testy kompetencji, audyty repozytoriów, kryteria akceptacji."
+    },
+    {
+      "id": "03-security-compliance",
+      "title": "Bezpieczeństwo i zgodność",
+      "scope": "Uprawnienia, sekrety, źródła, zgodność prawna, bezpieczeństwo ryb i produktu."
+    },
+    {
+      "id": "04-knowledge-data",
+      "title": "Wiedza i dane",
+      "scope": "Pozyskiwanie dokumentów, wiarygodność, deduplikacja, bazy i kontrakty danych."
+    },
+    {
+      "id": "05-science-rd",
+      "title": "Badania i R&D",
+      "scope": "Literatura naukowa, metodologia, chemia wody, doświadczenia."
+    },
+    {
+      "id": "06-product-design",
+      "title": "Rozwój produktów i grafika",
+      "scope": "Formulacja, portfolio, etykiety, projekt materiałów, bramy wdrożeniowe."
+    },
+    {
+      "id": "07-sales-marketing",
+      "title": "Sprzedaż i marketing",
+      "scope": "SEO, oferty, treść, analityka sprzedaży, konwersja, reklama."
+    },
+    {
+      "id": "08-commerce-integrations",
+      "title": "Handel i integracje",
+      "scope": "Allegro, ERLI, sklepy, katalogi, synchronizacja, API."
+    },
+    {
+      "id": "09-logistics-procurement",
+      "title": "Logistyka i zakupy",
+      "scope": "Magazyn, wysyłka, dostawcy, zakup, koszty, reklamacje przewozowe."
+    },
+    {
+      "id": "10-finance",
+      "title": "Finanse i rentowność",
+      "scope": "Marża, rozliczenia, koszty, prognozy i jakość danych finansowych."
+    },
+    {
+      "id": "11-engineering-automation",
+      "title": "Inżynieria i automatyzacja",
+      "scope": "Kod, testy API, MCP, automatyzacje, obserwowalność, niezawodność."
+    },
+    {
+      "id": "12-customer-education",
+      "title": "Obsługa klienta i edukacja",
+      "scope": "Obsługa spraw, odpowiedzi, artykuły eksperckie, redakcja i publikacja."
+    }
+  ],
+  "roles": [
+    {
+      "id": "hermes",
+      "title": "Hermes",
+      "priority": "P0",
+      "mission": "knowledge intake, orchestration, safe routing",
+      "state": "planned integration; local runtime exists but deployment contract unverified"
+    },
+    {
+      "id": "sales",
+      "title": "Agent sprzedaży",
+      "priority": "P1",
+      "mission": "SEO, offers, marketing and conversion",
+      "state": "planned after Hermes"
+    },
+    {
+      "id": "rd",
+      "title": "Agent R&D",
+      "priority": "P2",
+      "mission": "scientific evidence and experiments",
+      "state": "planned"
+    },
+    {
+      "id": "product",
+      "title": "Agent produktowy",
+      "priority": "P2",
+      "mission": "product development, labels and release gates",
+      "state": "planned"
+    },
+    {
+      "id": "security",
+      "title": "Audytor bezpieczeństwa i zgodności",
+      "priority": "P2",
+      "mission": "security, law, fish-safety gate",
+      "state": "planned role; existing security auditor catalog contract"
+    },
+    {
+      "id": "commerce",
+      "title": "Agent commerce",
+      "priority": "P2",
+      "mission": "marketplace/store integrity and catalog",
+      "state": "planned role; existing PrestaShop/ERLI definitions"
+    },
+    {
+      "id": "logistics",
+      "title": "Agent logistyki",
+      "priority": "P2",
+      "mission": "orders, warehouse, shipping",
+      "state": "planned"
+    },
+    {
+      "id": "procurement",
+      "title": "Agent zakupów",
+      "priority": "P2",
+      "mission": "supplier comparison and landed cost",
+      "state": "planned"
+    },
+    {
+      "id": "finance",
+      "title": "Agent rentowności",
+      "priority": "P2",
+      "mission": "margin, accounting reconciliation and forecasting",
+      "state": "planned"
+    },
+    {
+      "id": "engineering",
+      "title": "Agent techniczny",
+      "priority": "P2",
+      "mission": "API, code, tests, monitoring",
+      "state": "planned"
+    },
+    {
+      "id": "automation",
+      "title": "Agent automatyzacji",
+      "priority": "P2",
+      "mission": "workflow reliability and safe state transitions",
+      "state": "planned"
+    },
+    {
+      "id": "customer",
+      "title": "Agent obsługi klienta i edukacji",
+      "priority": "P2",
+      "mission": "case triage, factual educational content",
+      "state": "planned"
+    },
+    {
+      "id": "quality",
+      "title": "Audytor jakości",
+      "priority": "P0",
+      "mission": "independent acceptance evidence",
+      "state": "existing catalog roles, runtime unverified"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "task-routing",
+      "domain": "01-orchestration",
+      "owner_role": "hermes",
+      "priority": "P0",
+      "outcome": "Resolve registered skill and agent IDs; fail closed.",
+      "canonical_skills": [
+        "7dejv-catalog-router"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "agent-contracts",
+      "domain": "01-orchestration",
+      "owner_role": "hermes",
+      "priority": "P0",
+      "outcome": "One owner, explicit contract and handoff.",
+      "canonical_skills": [
+        "7dejv-agent-contract-builder",
+        "7dejv-agent-overlap-detector",
+        "7dejv-stage-registry-builder"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "artifact-discovery",
+      "domain": "01-orchestration",
+      "owner_role": "hermes",
+      "priority": "P0",
+      "outcome": "Scope and inventory with provenance.",
+      "canonical_skills": [
+        "repository-inventory-skill",
+        "skills-normalization-skill"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "skill-design",
+      "domain": "02-quality-evaluation",
+      "owner_role": "quality",
+      "priority": "P0",
+      "outcome": "Create or adapt minimal validated skill.",
+      "canonical_skills": [
+        "7dejv-skill-factory",
+        "7dejv-skill-contract-builder",
+        "7dejv-skill-linter"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "paired-evaluation",
+      "domain": "02-quality-evaluation",
+      "owner_role": "quality",
+      "priority": "P0",
+      "outcome": "Compare observed runs, quality, cost, safety.",
+      "canonical_skills": [
+        "7dejv-eval-generator",
+        "7dejv-eval-grader"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "release-evidence",
+      "domain": "02-quality-evaluation",
+      "owner_role": "quality",
+      "priority": "P0",
+      "outcome": "Evidence-backed readiness and repository audit.",
+      "canonical_skills": [
+        "7dejv-readiness-status-calculator",
+        "7dejv-repository-quality-audit-skill",
+        "7dejv-repo-index-generator"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "dependency-security",
+      "domain": "03-security-compliance",
+      "owner_role": "security",
+      "priority": "P0",
+      "outcome": "Verify license, package and permissions.",
+      "canonical_skills": [
+        "7dejv-external-dependency-auditor"
+      ],
+      "upstream_candidates": [
+        "claude-skills:skill-security-auditor"
+      ],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "untrusted-content",
+      "domain": "03-security-compliance",
+      "owner_role": "security",
+      "priority": "P0",
+      "outcome": "Prevent instruction injection and secret exposure.",
+      "canonical_skills": [
+        "7dejv-prompt-injection-defense",
+        "7dejv-secret-scanner"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "eu-product-compliance",
+      "domain": "03-security-compliance",
+      "owner_role": "security",
+      "priority": "P2",
+      "outcome": "Screen CLP/SDS and claims using applicable official sources; qualified review.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "privacy-review",
+      "domain": "03-security-compliance",
+      "owner_role": "security",
+      "priority": "P2",
+      "outcome": "Data minimization and privacy-risk screening.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:gdpr-dsgvo-expert"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "risk-register",
+      "domain": "03-security-compliance",
+      "owner_role": "security",
+      "priority": "P2",
+      "outcome": "Hazard and risk-control reasoning without importing sector-specific regulatory claims.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:risk-management-specialist"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "data-contracts",
+      "domain": "04-knowledge-data",
+      "owner_role": "hermes",
+      "priority": "P0",
+      "outcome": "Validate data shape and product record integrity.",
+      "canonical_skills": [
+        "7dejv-json-schema-hardener",
+        "7dejv-product-data-contract-validator"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "document-ingestion",
+      "domain": "04-knowledge-data",
+      "owner_role": "hermes",
+      "priority": "P0",
+      "outcome": "Parse documents with page/table provenance.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "docling-upstream:docling"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "knowledge-dedup",
+      "domain": "04-knowledge-data",
+      "owner_role": "hermes",
+      "priority": "P0",
+      "outcome": "Deduplicate versions and cite exact source locations.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:knowledge-ops",
+        "claude-skills:rag-architect"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "airtable-access",
+      "domain": "04-knowledge-data",
+      "owner_role": "hermes",
+      "priority": "P2",
+      "outcome": "Use documented Airtable tools safely where needed.",
+      "canonical_skills": [
+        "airtable-cli",
+        "airtable-filters",
+        "airtable-overview"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "knowledge-retrieval-quality",
+      "domain": "04-knowledge-data",
+      "owner_role": "hermes",
+      "priority": "P0",
+      "outcome": "Measure retrieval recall, citation and unsupported answers.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:rag-architect"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "paper-search",
+      "domain": "05-science-rd",
+      "owner_role": "rd",
+      "priority": "P0",
+      "outcome": "Reproducible search and DOI/PMID provenance.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "scientific-skills:paper-lookup",
+        "scientific-skills:database-lookup"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "literature-synthesis",
+      "domain": "05-science-rd",
+      "owner_role": "rd",
+      "priority": "P0",
+      "outcome": "Evidence synthesis with screening and duplicate study control.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "scientific-skills:literature-review"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "critical-appraisal",
+      "domain": "05-science-rd",
+      "owner_role": "rd",
+      "priority": "P0",
+      "outcome": "Assess bias, methodology and applicability.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "scientific-skills:scientific-critical-thinking",
+        "scientific-skills:peer-review"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "experiment-design",
+      "domain": "05-science-rd",
+      "owner_role": "rd",
+      "priority": "P2",
+      "outcome": "Control, replication, exposure and safety boundaries.",
+      "canonical_skills": [
+        "7dejv-dosage-test-planning-skill"
+      ],
+      "upstream_candidates": [
+        "scientific-skills:experimental-design"
+      ],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "formulation-evidence",
+      "domain": "05-science-rd",
+      "owner_role": "rd",
+      "priority": "P2",
+      "outcome": "Evidence and formulation brief with uncertainty.",
+      "canonical_skills": [
+        "7dejv-composition-evidence-skill",
+        "7dejv-formulation-brief-skill"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "water-chemistry-calculations",
+      "domain": "05-science-rd",
+      "owner_role": "rd",
+      "priority": "P2",
+      "outcome": "Units, mass balance, concentration, pH/alkalinity and fish-safe constraints.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "fish-safety",
+      "domain": "03-security-compliance",
+      "owner_role": "security",
+      "priority": "P0",
+      "outcome": "Species-specific exposure, water parameters, adverse effects and stop gates.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "product-workflow",
+      "domain": "06-product-design",
+      "owner_role": "product",
+      "priority": "P2",
+      "outcome": "Route product lifecycle and release gates.",
+      "canonical_skills": [
+        "7dejv-product-pipeline-router",
+        "7dejv-product-release-audit-skill"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "product-identity",
+      "domain": "06-product-design",
+      "owner_role": "product",
+      "priority": "P2",
+      "outcome": "Consistent naming and approved claims.",
+      "canonical_skills": [
+        "7dejv-product-naming-skill"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "label-design",
+      "domain": "06-product-design",
+      "owner_role": "product",
+      "priority": "P2",
+      "outcome": "Label content hierarchy and production checks.",
+      "canonical_skills": [
+        "7dejv-label-a6-mono-skill",
+        "7dejv-label-front-skill"
+      ],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "customer-product-research",
+      "domain": "06-product-design",
+      "owner_role": "product",
+      "priority": "P2",
+      "outcome": "Evidence-backed product needs and validation.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:product-research"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "sales-positioning",
+      "domain": "07-sales-marketing",
+      "owner_role": "sales",
+      "priority": "P1",
+      "outcome": "Use validated product facts and customer intent.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "marketing-skills:product-marketing"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "market-analysis",
+      "domain": "07-sales-marketing",
+      "owner_role": "sales",
+      "priority": "P1",
+      "outcome": "Comparable offers and dated competitor evidence.",
+      "canonical_skills": [
+        "7dejv-market-research-skill",
+        "7dejv-offer-analysis-skill"
+      ],
+      "upstream_candidates": [
+        "marketing-skills:competitor-profiling"
+      ],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "sales-copy",
+      "domain": "07-sales-marketing",
+      "owner_role": "sales",
+      "priority": "P1",
+      "outcome": "Accurate product copy and editing.",
+      "canonical_skills": [
+        "7dejv-product-copy-skill"
+      ],
+      "upstream_candidates": [
+        "marketing-skills:copywriting",
+        "marketing-skills:copy-editing"
+      ],
+      "draft_path": null,
+      "status": "CANONICAL_SOURCE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "seo-audit",
+      "domain": "07-sales-marketing",
+      "owner_role": "sales",
+      "priority": "P1",
+      "outcome": "Technical SEO, indexing, on-page and structured data.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "marketing-skills:seo-audit",
+        "marketing-skills:schema"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "conversion-analysis",
+      "domain": "07-sales-marketing",
+      "owner_role": "sales",
+      "priority": "P1",
+      "outcome": "Diagnose funnel and design measured experiments.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "marketing-skills:cro",
+        "marketing-skills:analytics"
+      ],
+      "draft_path": "candidates/skills/07-sales-marketing/7dejv-sales-opportunity-audit/SKILL.md",
+      "status": "DRAFT",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "ad-profitability",
+      "domain": "07-sales-marketing",
+      "owner_role": "sales",
+      "priority": "P1",
+      "outcome": "Ad attribution, incremental contribution and stop-loss; no spend without approval.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "offer-integrity",
+      "domain": "08-commerce-integrations",
+      "owner_role": "commerce",
+      "priority": "P2",
+      "outcome": "Validate offers/catalog associations and required fields with official API contract.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "stock-sync",
+      "domain": "08-commerce-integrations",
+      "owner_role": "commerce",
+      "priority": "P2",
+      "outcome": "Reconcile SKU stock and source precedence; prevent overselling.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "api-tooling",
+      "domain": "08-commerce-integrations",
+      "owner_role": "commerce",
+      "priority": "P2",
+      "outcome": "Bounded MCP tool contracts and API scope.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:mcp-server-builder"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "marketplace-order-sync",
+      "domain": "08-commerce-integrations",
+      "owner_role": "commerce",
+      "priority": "P2",
+      "outcome": "Idempotent order ingestion, status reconciliation and retry safety.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "shipping-audit",
+      "domain": "09-logistics-procurement",
+      "owner_role": "logistics",
+      "priority": "P2",
+      "outcome": "Distinguish created label, handover and delivery.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": "candidates/skills/09-logistics-procurement/7dejv-shipment-reconciliation/SKILL.md",
+      "status": "DRAFT",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "supplier-cost",
+      "domain": "09-logistics-procurement",
+      "owner_role": "procurement",
+      "priority": "P2",
+      "outcome": "Equivalent-spec landed cost and supplier decision.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:procurement-optimizer",
+        "claude-skills:vendor-management"
+      ],
+      "draft_path": "candidates/skills/09-logistics-procurement/7dejv-landed-cost-comparison/SKILL.md",
+      "status": "DRAFT",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "warehouse-capacity",
+      "domain": "09-logistics-procurement",
+      "owner_role": "logistics",
+      "priority": "P2",
+      "outcome": "Identify picking/packing bottlenecks and capacity constraints.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:process-mapper",
+        "claude-skills:capacity-planner"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "inventory-replenishment",
+      "domain": "09-logistics-procurement",
+      "owner_role": "procurement",
+      "priority": "P2",
+      "outcome": "Demand, lead time, expiry and reorder point.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "contribution-margin",
+      "domain": "10-finance",
+      "owner_role": "finance",
+      "priority": "P1",
+      "outcome": "Reconcile variable costs and contribution, not false profit.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:financial-analyst"
+      ],
+      "draft_path": "candidates/skills/10-finance/7dejv-contribution-margin-reconciliation/SKILL.md",
+      "status": "DRAFT",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "finance-reconciliation",
+      "domain": "10-finance",
+      "owner_role": "finance",
+      "priority": "P2",
+      "outcome": "Reconcile source totals and period boundaries.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:month-end-close",
+        "claude-skills:sql-database-assistant"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "cash-flow",
+      "domain": "10-finance",
+      "owner_role": "finance",
+      "priority": "P2",
+      "outcome": "Forecast receipts, purchases, stock and cash requirements.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "debugging",
+      "domain": "11-engineering-automation",
+      "owner_role": "engineering",
+      "priority": "P2",
+      "outcome": "Reproduce and isolate root cause before changes.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "superpowers:systematic-debugging"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "test-driven-development",
+      "domain": "11-engineering-automation",
+      "owner_role": "engineering",
+      "priority": "P2",
+      "outcome": "Behavior tests and verified regressions.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "superpowers:test-driven-development",
+        "superpowers:requesting-code-review"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "api-contract-tests",
+      "domain": "11-engineering-automation",
+      "owner_role": "engineering",
+      "priority": "P2",
+      "outcome": "Detect API drift, exercise fixtures and scopes.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:api-test-suite-builder"
+      ],
+      "draft_path": "candidates/skills/11-engineering-automation/7dejv-api-contract-drift/SKILL.md",
+      "status": "DRAFT",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "observability",
+      "domain": "11-engineering-automation",
+      "owner_role": "automation",
+      "priority": "P2",
+      "outcome": "Metrics, logs, traces and actionable SLO alerts.",
+      "canonical_skills": [],
+      "upstream_candidates": [
+        "claude-skills:observability-designer"
+      ],
+      "draft_path": null,
+      "status": "CANDIDATE",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "workflow-reliability",
+      "domain": "11-engineering-automation",
+      "owner_role": "automation",
+      "priority": "P2",
+      "outcome": "Idempotency, retries, bounded execution, rollback and dry-run.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "customer-triage",
+      "domain": "12-customer-education",
+      "owner_role": "customer",
+      "priority": "P2",
+      "outcome": "Evidence-backed draft and escalation.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": "candidates/skills/12-customer-education/7dejv-customer-case-triage/SKILL.md",
+      "status": "DRAFT",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "educational-content",
+      "domain": "12-customer-education",
+      "owner_role": "customer",
+      "priority": "P2",
+      "outcome": "Source-based articles, practical user intent, verified species facts.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    },
+    {
+      "id": "publication-qa",
+      "domain": "12-customer-education",
+      "owner_role": "customer",
+      "priority": "P2",
+      "outcome": "Check claims, readability, accessibility, links and approval before publishing.",
+      "canonical_skills": [],
+      "upstream_candidates": [],
+      "draft_path": null,
+      "status": "GAP",
+      "runtime": "UNVERIFIED"
+    }
+  ],
+  "local_coverage": {
+    "status": "REVIEW_REQUIRED",
+    "note": "The installed local profile has separately maintained domain skills. Compare exact identities and contracts before adding new canonical definitions. Do not infer activation or migrate private content from local evidence into this public repo."
+  }
+}

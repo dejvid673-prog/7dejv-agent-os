@@ -9,7 +9,7 @@ Current static quality gate. It:
 - validates required canonical paths;
 - validates `registry/repositories.json` structure and uniqueness;
 - checks that the Markdown repository index contains every registered repository;
-- validates canonical `skills/*/SKILL.md` frontmatter and duplicate skill names;
+- validates canonical `skills/<domain>/<skill>/SKILL.md` frontmatter and duplicate skill names;
 - scans canonical text surfaces for a small set of high-confidence secret patterns;
 - historical sources are stored in Git history and indexed in docs/archive/source-manifest.json; the current tree is scanned;
 - exits non-zero when blocking errors are found.
@@ -28,3 +28,5 @@ The GitHub Actions workflow `.github/workflows/repository-quality.yml` compiles 
 - Never print complete secret values.
 - Do not silently mutate audited files.
 - Add tests/fixtures before materially broadening detection rules.
+
+The domain validator checks canonical paths, capability coverage and removal of the standalone prompt layer. Use registry/skills.json for portable source paths, not hardcoded old paths.
