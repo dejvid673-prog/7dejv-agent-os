@@ -360,8 +360,8 @@
         "claude-skills:knowledge-ops",
         "claude-skills:rag-architect"
       ],
-      "draft_path": null,
-      "status": "CANDIDATE",
+      "draft_path": "candidates/skills/04-knowledge-data/7dejv-knowledge-record-review/SKILL.md",
+      "status": "DRAFT",
       "runtime": "UNVERIFIED"
     },
     {
@@ -683,12 +683,12 @@
       "id": "marketplace-order-sync",
       "domain": "08-commerce-integrations",
       "owner_role": "commerce",
-      "priority": "P2",
+      "priority": "P0",
       "outcome": "Idempotent order ingestion, status reconciliation and retry safety.",
       "canonical_skills": [],
       "upstream_candidates": [],
-      "draft_path": null,
-      "status": "GAP",
+      "draft_path": "candidates/skills/08-commerce-integrations/7dejv-openlinker-order-audit/SKILL.md",
+      "status": "DRAFT",
       "runtime": "UNVERIFIED"
     },
     {

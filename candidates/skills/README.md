@@ -8,3 +8,6 @@ Nie instalować ani nie traktować jako kanoniczne. Sześć pierwszych procedur 
 - [7dejv-shipment-reconciliation](09-logistics-procurement/7dejv-shipment-reconciliation/SKILL.md)
 - [7dejv-customer-case-triage](12-customer-education/7dejv-customer-case-triage/SKILL.md)
 - [7dejv-api-contract-drift](11-engineering-automation/7dejv-api-contract-drift/SKILL.md)
+
+- [7dejv-openlinker-order-audit](08-commerce-integrations/7dejv-openlinker-order-audit/SKILL.md) - HOLD, read-only order-flow audit.
+- [7dejv-knowledge-record-review](04-knowledge-data/7dejv-knowledge-record-review/SKILL.md) - HOLD, reuse knowledge contracts.

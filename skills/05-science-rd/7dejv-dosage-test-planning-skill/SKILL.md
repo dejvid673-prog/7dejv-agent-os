@@ -1,19 +1,18 @@
 ---
 name: 7dejv-dosage-test-planning-skill
-description: Prepare a documentation framework for reviewing proposed product-usage levels with a qualified human reviewer. Use after an R&D brief and before any customer-facing usage instruction.
+description: Prepare a controlled R&D test protocol for proposed usage levels and fish-safety review.
 ---
 
-# 7DEJV Dosage Test Planning Skill
+# Dosage test planning
 
-## Steps
-1. List the evidence required before testing.
-2. Define control records, observation fields and review checkpoints.
-3. Record environmental parameters and adverse-event fields.
-4. Separate research notes, pilot review and approved customer instructions.
-5. Route the plan to a qualified human reviewer.
+## Procedure
+1. Require substance identity, purity/concentration, intended use, verified literature, species/life stage and water conditions. Missing critical safety evidence is HOLD; do not derive customer doses.
+2. Define hypothesis, endpoint, control, independent experimental units, replication, observation schedule and confounders. Prefer non-animal or existing evidence before any animal work; no live-fish experiment without qualified ethical, safety and regulatory review.
+3. Document pH, temperature, dissolved oxygen, alkalinity, relevant water chemistry, exposure and observation fields. Record stop criteria and adverse-event handling for reviewer approval; do not propose unsafe exposure or automatic scaling.
+4. Separate planned, observed and approved results. Define analysis, uncertainty and decision criteria before data collection. Send to qualified reviewer; no execution is implied.
 
 ## Output
-Return documentation fields, review checkpoints, missing evidence, risks and status `READY FOR REVIEW`, `HOLD` or `BLOCKED`.
+Reviewable protocol, data template, safety blockers, limitations and READY FOR REVIEW/HOLD/BLOCKED.
 
 ## Limits
-Do not generate or approve customer-facing usage quantities. Do not replace laboratory, regulatory or safety review.
+No customer-facing doses, unauthorized animal tests, production release or claims of validation.

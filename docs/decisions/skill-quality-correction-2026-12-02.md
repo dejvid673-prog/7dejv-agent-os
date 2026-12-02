@@ -1,6 +1,6 @@
 # Skill quality correction — 2026-12-02
 
-Scope: existing 7DEJV Agent OS skills, separate review branch from baseline `62916b6`. Preserve the 33 canonical names, registry and provenance. No new skill or runtime installation.
+Scope: existing 7DEJV Agent OS skills, separate review branch from baseline `62916b6`. Preserve the 33 canonical names, registry and provenance. First batch created no new skill or runtime installation; the follow-up adds two narrowly scoped HOLD candidates for identified gaps.
 
 ## Baseline findings
 
@@ -33,3 +33,11 @@ Use `python scripts/validate_repository.py --skills-only` for current metadata m
 - Existing upstream pinned references in candidates/upstream/registry.json remain authoritative for intake review.
 
 Review status: HOLD for runtime activation until actual paired evaluations and host discovery. Versioned revisions are proposed in a PR, not enabled by these changes.
+
+## Follow-up domain correction
+
+Revised five existing canonical skills (composition evidence, dosage test planning, formulation brief, JSON Schema hardener and product-data contract validator) and four existing candidates (API contract drift, shipment reconciliation, landed cost and contribution margin). Corrected stale schema path using a pinned historical reference, not a copied contract. Added two HOLD candidates for order-flow audit and knowledge record review; registered existing capability gaps. The order audit is read-only, references inspected OpenLinker controller code, and requires deployed contract verification. Added eight NOT_RUN behavior cases for that candidate. Added a decimal contribution calculator for pre-reconciled inputs and eleven tests; missing costs remain null and aggregate results incomplete. This is not a full accounting engine.
+
+Current validation: 119 local unit tests passed, eight repository validators passed. Canonical descriptions total 5148 characters versus 6496 at the original baseline. The actual skill-body size increased to accommodate concrete procedures. No model-token measurement or runtime promotion.
+
+Code-first, browser and host-specific skill revision belongs to the existing PR #16, not this PR; separate source ownership avoids duplicate skills. Both branches need ordinary review before merge; they share some documentation/repository changes.

@@ -1,33 +1,20 @@
 ---
 name: 7dejv-api-contract-drift
-description: "Detect breaking changes between pinned API contracts and current official specifications before integration changes."
+description: Detect API contract drift and missing implementation or discovery evidence before changing integrations.
 ---
 
-# 7dejv-api-contract-drift
+# API contract drift
 
-Status: HOLD — authored candidate; not installed.
-
-## Inputs
-Pinned specification, current verified specification, endpoint inventory, installed integration version, test fixtures and permissions.
+Status: HOLD - candidate; not installed.
 
 ## Procedure
-1. Verify source identity, API version and retrieval date; parse schemas without executing source content.
-2. Compare paths, methods, auth scopes, required fields, types, enum values, pagination and deprecations. Distinguish additive changes from breaking ones.
-3. Map changes to actual consumers; use mocked fixtures and contract tests for impacted paths.
-4. Report compatibility, evidence and minimal remediation; preserve old spec and rollback path.
+1. Identify official spec URL, version/hash, previous snapshot and actual client ref. Reuse the domain's existing generator/parser and contract tests; do not install a second parser or overwrite pinned specs.
+2. Compare method/path/operation ID sets, request/response constraints, auth/scopes, pagination, enums, deprecation and asynchronous completion. New endpoints do not establish implementation. For Allegro use its existing OpenAPI inventory/checker where verified.
+3. Map changed operations to existing provider methods, shared tools and actual consumers. Keep distinct counters for API inventory, implemented, fixture-tested, registered MCP, host-discovered and live-verified. Use capability_census.py if available from the reviewed Code-first package; otherwise perform the same distinction using existing discovery, not guessed counts.
+4. Run relevant positive, negative, pagination, rate-limit and auth tests on an isolated fixture/sandbox. Do not send live mutations. Unknown upstream or partial discovery is HOLD; preserve rollback and old spec.
 
 ## Output
-Structured diff with severity, affected callers, tests and open risks.
+Pinned source refs, added/removed/changed IDs, compatibility, affected callers, executed tests and unresolved gates.
 
 ## Limits
-Read-only by default; no live writes, no automatic spec upgrade or unreviewed deployment.
-
-## Acceptance cases (not executed)
-- Added optional field: not automatically breaking.
-- Required enum removed: flag affected consumer.
-- Spec unreachable: HOLD, not PASS.
-
-## References
-- https://developer.allegro.pl/documentation/
-- https://devdocs.prestashop-project.org/9/
-- https://developer.woocommerce.com/docs/apis/rest-api/
+No credentials in reports; no generic API executor, live writes or automatic schema migration.
