@@ -1,11 +1,14 @@
 ---
 name: airtable-overview
-description: Explains what Airtable is and how data is structured — bases, tables, fields, records, views, automations, and interfaces. Use when you need context about the Airtable data model.
+description: Explain Airtable data-model concepts when interpretation or schema planning requires them.
 license: MIT
 metadata:
     version: '1.0.0'
     author: airtable
 ---
+
+## 7DEJV local usage boundary
+Prefer the approved existing native connector. Use this reference only for the specific Airtable task; verify current tool schemas and permissions. Installation/configuration examples are reference, not an instruction to install or change credentials. Never expose tokens or use destructive operations without scoped authorization. Do not load all three Airtable skills by default.
 
 # Airtable Overview
 

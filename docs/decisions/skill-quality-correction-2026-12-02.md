@@ -41,3 +41,7 @@ Revised five existing canonical skills (composition evidence, dosage test planni
 Current validation: 119 local unit tests passed, eight repository validators passed. Canonical descriptions total 5148 characters versus 6496 at the original baseline. The actual skill-body size increased to accommodate concrete procedures. No model-token measurement or runtime promotion.
 
 Code-first, browser and host-specific skill revision belongs to the existing PR #16, not this PR; separate source ownership avoids duplicate skills. Both branches need ordinary review before merge; they share some documentation/repository changes.
+
+## Third batch ? remaining canonical skills
+
+All 19 previously untouched canonical definitions were individually reviewed (16 local definitions revised, 3 Airtable-derived references retain the original body and attribution with a narrower trigger and local usage boundary). Preserve all 33 names and source provenance. The revisions link actual existing validators and registries, distinguish source versus runtime, narrow product/label gates, and avoid unnecessary repeat discovery. Catalog-router description is further revised to explicitly cover multi-runtime MCP audits after an earlier local Qwen trigger test missed P3. That prior test observed 4/8 vs 7/8 correct and 897 vs 793 prompt tokens; this is description-only, not an end-to-end agent evaluation. The new wording requires a fresh test. No production activation is implied.

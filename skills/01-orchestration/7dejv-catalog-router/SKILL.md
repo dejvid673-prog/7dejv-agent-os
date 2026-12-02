@@ -1,6 +1,6 @@
 ---
 name: 7dejv-catalog-router
-description: Resolve ambiguous multi-agent or cross-repository tasks to the smallest applicable registered workflow.
+description: Choose a shared workflow and owner across multiple agents, repositories or tool runtimes (including MCP audits); skip simple single-skill tasks.
 ---
 
 # Catalog router
