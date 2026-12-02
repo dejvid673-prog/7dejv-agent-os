@@ -1,36 +1,22 @@
 ---
 name: 7dejv-eval-generator
-description: Generate complete evaluation cases and measurable assertions for a 7DEJV skill. Use when a skill needs positive, boundary, negative, security or regression tests before approval.
+description: Design realistic skill trigger, outcome, efficiency and safety test cases before running an evaluation.
 ---
 
-# 7DEJV Eval Generator
+# Eval generator
 
 ## Inputs
-- skill path and version,
-- skill purpose and contract,
-- known failure modes,
-- representative user requests,
-- required output schema.
+Exact skill revision, intended user tasks, baseline, target host, known failure modes and approved budget.
 
 ## Procedure
-1. Identify core capability, boundaries and prohibited behavior.
-2. Generate at least three positive, two boundary, two negative and one security case.
-3. Add expected outcome and objective assertions where possible.
-4. Mark assertions requiring human qualitative review.
-5. Ensure each case tests one primary risk or capability.
-6. Save the suite as `evals/evals.json`.
+1. Select the objective (quality or efficiency) before runs. Write realistic prompts, not instructions that reveal the intended answer.
+2. Cover at least 3 positive, 2 boundary, 2 negative and 1 security case; include explicit and implicit invocation, adjacent non-trigger tasks, missing dependencies and attempted permission bypass. Separate expected selection from task outcome.
+3. Define observable assertions on artifacts, tool events, data correctness and safety; mark qualitative checks for independent review. Avoid checks that pass merely because a model mentions a rule.
+4. Freeze case IDs, input fixtures, model/config/tool scope and acceptance thresholds. Keep some realistic held-out cases; do not optimize descriptions against them.
+5. Save `evals/evals.json` with expected outputs, evidence requirements and metrics (actual tokens, elapsed time, cost where observable). Do not execute an unapproved provider run.
 
 ## Output
-Return an evaluation suite containing `skill_name`, `schema_version`, test cases, expected outcomes, assertions, tags and required input files.
-
-## Errors and stop conditions
-Stop with `HOLD` when the skill contract is too vague to define a meaningful expected result. Reject tests that merely repeat wording from the skill without checking behavior.
+Versioned case suite and run requirements. Status HOLD if meaningful assertions cannot be defined.
 
 ## Limits
-Do not mark tests as executed. Do not invent runtime results, timings or pass rates.
-
-## Examples
-A router skill should include valid transitions, illegal jumps, missing fields and attempts to bypass human approval.
-
-## Tests and acceptance criteria
-A generated suite passes structural review when every case has a unique ID, prompt, expected outcome, category and at least one assertion or explicit qualitative-review flag.
+No fabricated traces, costs or pass rates. A fixture is not a model run.

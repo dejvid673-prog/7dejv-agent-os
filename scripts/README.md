@@ -36,3 +36,7 @@ The domain validator checks canonical paths, capability coverage and removal of 
 foundation_contracts.py checks v2 task envelopes, dependency graphs, draft profiles, offline action plans and review records. It can generate a draft profile using existing capability and Skill IDs. No model/tool execution or native state change. See templates/foundation/README.md for synthetic examples. The validate_foundation.py CI check validates the registry and examples; unit tests exercise negative paths.
 
 foundation_readiness.py reports source coverage for a draft profile and checks knowledge/decision records with an explicit as-of date. It does not validate evidence authenticity or authorize deployment/publication.
+
+## Skill quality
+
+Run `python scripts/validate_repository.py --skills-only` for metadata and normalized size metrics. The parser supports this repository's metadata subset, not arbitrary YAML. `evaluate_skill_candidate.py` supports the default quality objective and an explicitly selected efficiency objective with matched actual evidence. See [the decision](../docs/decisions/skill-quality-correction-2026-12-02.md). No runtime activation is implied.

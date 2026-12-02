@@ -1,0 +1,35 @@
+# Skill quality correction — 2026-12-02
+
+Scope: existing 7DEJV Agent OS skills, separate review branch from baseline `62916b6`. Preserve the 33 canonical names, registry and provenance. No new skill or runtime installation.
+
+## Baseline findings
+
+- All 33 canonical SKILL.md files were inventoried. Their folders contain provenance documents where present, but no dedicated executable script or behavior-eval suite. Some skills can reuse repository-level deterministic helpers; absence of local scripts is not automatically a defect.
+- The factory, contract builder, linter, eval generator and grader overlapped and described work without consistently linking the available execution checks. The contract builder forced a large structure on every skill; the injection skill could trigger for every untrusted read; router did not explicitly allow skipping routing for ordinary tasks.
+- The market research and offer analysis skills overlapped, lacked explicit delivery/VAT/EAN handling and could redo earlier research. The offer analysis restriction conflated source attribution with copying creative material.
+- Existing static validation treated a YAML block scalar marker as a complete description and silently overwrote duplicate metadata keys. Its simple parser is not full YAML validation.
+- The old paired evaluation gate required a strict quality gain even if a revision was equally correct and materially cheaper.
+
+## Changes
+
+Nine existing skill descriptions/bodies revised: factory, contract builder, linter, eval generator, eval grader, catalog router, prompt-injection defense, market research and offer analysis. Keep the remaining skills untouched until individually reviewed. The revised linter calls the existing validator; repository validation now supports `--skills-only`, metadata length/duplicate checks and normalized size metrics. Do not equate size with model tokens.
+
+The existing quality objective remains unchanged; a separate efficiency review mode requires all paired tasks to pass safely, distinct pinned skill/package digests, matched run context, separate evidence locators, measured tokens/cost/elapsed_ms and all existing case coverage/review prerequisites. Pilot review threshold: >=15% total token savings, no increase in observed cost, neither median nor nearest-rank p95 latency regressing by >5%. These are proposed engineering review thresholds, not statistical guarantees. This is eligibility for review, not activation. Use an empty-package digest if baseline means no skill. Unknown costs or timing remain HOLD. No real model runs were made.
+
+Use `python scripts/validate_repository.py --skills-only` for current metadata metrics; `python scripts/evaluate_skill_candidate.py <paired-run-record.json>` for actual evidence review. Synthetic unit tests only exercise gate behavior. Future runtime cases should include explicit/implicit invocation, adjacent non-trigger tasks, missing dependencies and security boundaries. Record independent matched traces and use held-out cases before promotion.
+
+## Executable additions and evaluation fixtures
+
+- The offer-analysis skill now contains a deterministic gross delivered-unit-price helper, a synthetic example and unit tests. It rejects mixed VAT bases and never assumes missing delivery is free. It is not a supplier landed-cost or margin engine.
+- Catalog-router has eight realistic trigger/non-trigger evaluation cases, marked NOT_RUN. They are test design, not proof of model behavior.
+- All existing canonical skill names and the source registry are preserved; the new revision is proposed, not installed.
+
+## Sources consulted
+
+- https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra (narrow triggers, reduced context, progressive disclosure).
+- https://developers.openai.com/blog/eval-skills (trigger, outcome, process and efficiency tests on actual runtime traces).
+- https://developers.openai.com/plugins/build/skills (workflow boundaries and conditional resources).
+- https://github.com/anthropics/skills/tree/main/skills/skill-creator (paired comparison, description evaluation and supporting resources; no external code copied).
+- Existing upstream pinned references in candidates/upstream/registry.json remain authoritative for intake review.
+
+Review status: HOLD for runtime activation until actual paired evaluations and host discovery. Versioned revisions are proposed in a PR, not enabled by these changes.

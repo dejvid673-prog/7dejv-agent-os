@@ -1,33 +1,20 @@
 ---
 name: 7dejv-skill-contract-builder
-description: Expand a draft 7DEJV skill into a complete execution contract with explicit inputs, outputs, tools, errors, stop conditions, examples, tests and safety rules. Use when a skill is only a short outline or fails quality review.
+description: Resolve missing or conflicting workflow inputs, outputs and stop conditions before a skill is revised.
 ---
 
-# 7DEJV Skill Contract Builder
+# Skill contract builder
+
+Use only when the existing skill cannot be executed reliably because its contract is unclear. For straightforward edits, use the factory directly.
 
 ## Procedure
-1. Preserve the original purpose and triggering context.
-2. Define required and optional inputs without inventing domain data.
-3. Define an exact output structure and status model.
-4. List allowed tools, dependencies and permissions.
-5. Add error handling, partial-result behavior and stop conditions.
-6. Add positive, boundary, negative and safety examples.
-7. Define measurable acceptance criteria and required tests.
-8. Identify unresolved assumptions for human review.
-
-## Required sections
-- Purpose and trigger,
-- Inputs,
-- Tools and dependencies,
-- Procedure,
-- Output contract,
-- Errors and stop conditions,
-- Safety and prohibited actions,
-- Examples,
-- Tests and acceptance criteria.
+- Read the actual skill and one representative task. Identify what the model cannot safely infer.
+- Specify required inputs, optional defaults, expected artifacts, tool availability, permission boundary and observable success. Separate domain requirements from global policy.
+- Define failure and partial-result behavior. For unknown dependencies, state the gap; do not invent commands or APIs.
+- Keep the root instructions short. Add supporting resources only for a demonstrated need. Avoid duplicating policy, eval procedures or ordinary model knowledge.
 
 ## Output
-Return the proposed complete `SKILL.md`, a change summary, unresolved questions and status `DRAFT` or `READY_FOR_REVIEW`.
+A minimal proposed patch, unresolved assumptions, concrete acceptance assertions and status DRAFT/HOLD/READY_FOR_REVIEW.
 
 ## Limits
-Do not change the business purpose, widen permissions, invent evidence or mark a skill approved. Stop with `HOLD` when the source intent or required dependencies are unclear.
+Preserve the business purpose and permissions; do not approve or activate the skill.

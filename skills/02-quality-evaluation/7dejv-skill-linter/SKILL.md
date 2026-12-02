@@ -1,35 +1,18 @@
 ---
 name: 7dejv-skill-linter
-description: Perform deterministic structural checks on 7DEJV skill folders and SKILL.md files. Use before skill review, merge, release or benchmark execution.
+description: Run static Skill metadata, registry, reference and package checks before review or release.
 ---
 
-# 7DEJV Skill Linter
+# Skill linter
 
 ## Procedure
-1. Discover every `SKILL.md` under the configured skills directory.
-2. Parse frontmatter and headings.
-3. Apply structural, naming, reference and secret-detection rules.
-4. Detect duplicate skill names.
-5. Generate JSON and Markdown reports.
-6. Return a non-zero exit code when blocking errors exist.
-
-## Required checks
-1. A skill folder contains `SKILL.md`.
-2. YAML frontmatter starts and ends correctly.
-3. `name` and `description` exist.
-4. Name uses lowercase letters, digits and hyphens only.
-5. Skill names are unique in the repository.
-6. Description explains both capability and triggering context.
-7. Required sections exist: inputs, procedure, output, limits or stop conditions.
-8. Referenced paths exist.
-9. No obvious secrets, tokens, passwords or private keys are present.
-10. Test or audit paths declared by the skill exist.
+1. In the canonical repo run `python scripts/validate_repository.py --skills-only` and `python scripts/validate_skill_registry.py`. Use the reported metrics and errors rather than manually recounting files. Run full repository validation before release.
+2. Review changed skill descriptions for specific trigger and non-trigger intent. Check referenced scripts/resources exist in the target package or documented repo; verify dependency and license review. Inspect only relevant files.
+3. Check duplicated purpose, unsafe instructions, unavailable tools and unnecessary context. Use the existing dependency/security checks when needed. Never print secret values.
+4. Report blocking findings separately from advisory size metrics. If scripts are unavailable, report the limitation; do not invent their results.
 
 ## Output
-Return machine-readable findings with `path`, `rule_id`, `severity`, `message` and `suggested_fix`.
+Path, rule, severity, evidence, minimal correction; static PASS/HOLD/BLOCKED. No claim of behavioral efficacy or runtime activation.
 
 ## Limits
-Do not modify audited skills. Do not print detected secret values. Do not treat warnings as proof of failure unless the configured quality gate requires it.
-
-## Status
-Return `PASS` only when no `ERROR` findings exist. Warnings require review but do not automatically block.
+Read-only by default. A static validator is not a full YAML parser, permission check or security sandbox; use native host validation before installation.
