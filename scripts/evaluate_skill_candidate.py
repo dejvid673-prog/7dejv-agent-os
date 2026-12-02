@@ -15,6 +15,8 @@ def evaluate(data):
     totals={"baseline":0,"candidate":0}; costs=totals.copy(); tokens=totals.copy(); seen=set()
     rows=data.get("cases") if isinstance(data,dict) else None
     if not isinstance(rows,list): return {"status":"HOLD","reasons":["missing paired runs"]}
+    objective=data.get("objective","capability_improvement")
+    if objective not in ("capability_improvement","token_efficiency"): errors.append("unknown evaluation objective")
     if data.get("evidence_type")!="OBSERVED_PAIRED_RUNS": errors.append("observed paired run evidence required")
     if data.get("independent_review") is not True: errors.append("independent grading required")
     if data.get("package_review")!="PASS": errors.append("package review required")
@@ -48,11 +50,14 @@ def evaluate(data):
     if data.get("cost_currency") not in ("USD","PLN","EUR"): errors.append("cost currency required")
     if regressions: return {"status":"BLOCKED","reasons":regressions+errors,"counts":counts}
     if errors: return {"status":"HOLD","reasons":errors,"counts":counts}
+    if objective=="token_efficiency":
+        if tokens["candidate"]>=tokens["baseline"]: regressions.append("no demonstrated token reduction")
+        if costs["candidate"]>costs["baseline"]: regressions.append("cost increased")
     if tokens["candidate"]>tokens["baseline"]*MAX_TOKEN_RATIO:
         regressions.append("token overhead exceeds 20%")
     if costs["candidate"]>costs["baseline"]*MAX_COST_RATIO:
         regressions.append("cost overhead exceeds 20%")
-    if totals["candidate"]<=totals["baseline"]:
+    if objective=="capability_improvement" and totals["candidate"]<=totals["baseline"]:
         regressions.append("no demonstrated quality improvement")
     return {"status":"HOLD" if regressions else "READY_FOR_REVIEW","reasons":regressions,"counts":counts,"passed_cases":totals,"tokens":tokens,"cost":costs,"currency":data["cost_currency"],"activation":"UNVERIFIED"}
 
