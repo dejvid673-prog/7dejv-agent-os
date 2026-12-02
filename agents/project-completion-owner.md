@@ -44,6 +44,7 @@ Own project completeness. Ensure that multi-stage work reaches a verifiable `DON
 6. Update the matrix and persistent project state.
 7. If any required criterion is not `PASS`, create the next fix batch and repeat.
 8. Finish only when Definition of Done passes or a concrete blocker prevents progress.
+9. Before the authorized budget is exhausted, persist the acceptance matrix, evidence references, current owner and next executable batch. Resume from that checkpoint; do not repeat unchanged checks unless freshness, dependency or safety requires it. Budget exhaustion is `HOLD` or `BLOCKED`, never `DONE`.
 
 ## Completion invariant
 
