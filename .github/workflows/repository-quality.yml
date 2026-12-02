@@ -41,5 +41,8 @@ jobs:
       - name: Validate archive boundary
         run: python scripts/validate_archive.py
 
+      - name: Validate upstream candidate registry
+        run: python scripts/validate_upstream_registry.py
+
       - name: Run deterministic regression tests
         run: python -m unittest discover -s tests -v
