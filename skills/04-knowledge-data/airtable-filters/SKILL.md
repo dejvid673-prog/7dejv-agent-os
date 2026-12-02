@@ -1,11 +1,14 @@
 ---
 name: airtable-filters
-description: Builds Airtable filters parameters for the MCP tools that list or display records — field-type-aware comparison operators, choice and collaborator IDs, date ranges, and nested AND/OR logic. Use when the user wants to find, filter, narrow down, or search Airtable records by field values, even when they don't explicitly say "filter."
+description: Build field-aware Airtable filter expressions when server-side record filtering is needed.
 license: MIT
 metadata:
     version: '1.0.0'
     author: airtable
 ---
+
+## 7DEJV local usage boundary
+Prefer the approved existing native connector. Use this reference only for the specific Airtable task; verify current tool schemas and permissions. Installation/configuration examples are reference, not an instruction to install or change credentials. Never expose tokens or use destructive operations without scoped authorization. Do not load all three Airtable skills by default.
 
 # Airtable MCP Filters
 

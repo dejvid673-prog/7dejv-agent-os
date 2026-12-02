@@ -1,0 +1,21 @@
+{
+  "currency": "PLN",
+  "tax_basis": "gross_nonrecoverable_vat",
+  "lines": [
+    {
+      "account": "fixture",
+      "order": "A",
+      "line": "1",
+      "currency": "PLN",
+      "tax_basis": "gross_nonrecoverable_vat",
+      "recognized_revenue": "100.00",
+      "costs": {
+        "cogs": "40.00",
+        "marketplace_fees": "10.00",
+        "packaging": "5.00",
+        "logistics": "15.00",
+        "other_variable": "0.00"
+      }
+    }
+  ]
+}

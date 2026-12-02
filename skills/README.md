@@ -36,3 +36,7 @@ Jedna definicja na kompetencję, niezależnie od liczby agentów. `skills/<domai
 - [Mapa migracji ścieżek](../docs/archive/skill-path-migration-2026-12-02.json)
 
 Nie wczytuj całego repozytorium do kontekstu. Nazwa i opis służą routingowi; treść i zasoby dopiero po wyborze.
+
+## Skill quality review
+
+[Review rules and first revision](../docs/decisions/skill-quality-correction-2026-12-02.md): targeted triggers, minimal context, tested deterministic helpers and separate quality/efficiency evaluation. Static validation is not runtime approval.

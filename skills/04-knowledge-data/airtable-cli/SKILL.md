@@ -1,11 +1,10 @@
 ---
 name: airtable-cli
-description: >-
-  Lists bases, reads and writes records, manages tables and fields, filters and
-  searches data in Airtable via the `airtable-mcp` CLI. Use when the task
-  involves Airtable data or the user mentions airtable-mcp, bases, tables,
-  records, or fields.
+description: Use the installed Airtable CLI for explicitly scoped Airtable operations when a native connector is insufficient.
 ---
+
+## 7DEJV local usage boundary
+Prefer the approved existing native connector. Use this reference only for the specific Airtable task; verify current tool schemas and permissions. Installation/configuration examples are reference, not an instruction to install or change credentials. Never expose tokens or use destructive operations without scoped authorization. Do not load all three Airtable skills by default.
 
 # airtable-mcp
 

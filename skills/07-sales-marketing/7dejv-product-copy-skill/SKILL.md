@@ -1,19 +1,14 @@
 ---
 name: 7dejv-product-copy-skill
-description: Create product descriptions, marketplace copy, FAQ and short sales messages from approved STAW EXPERT product data. Use only after function, name, usage instructions, limitations and safety data are approved.
+description: Draft channel-specific STAW EXPERT product descriptions from approved product evidence.
 ---
 
-# 7DEJV Product Copy Skill
+# 7dejv-product-copy-skill
 
-## Steps
-1. Accept only approved fields.
-2. Build a clear description: problem, function, benefits, use, limitations, storage and FAQ.
-3. Mark every claim that lacks evidence.
-4. Produce channel variants without changing technical meaning.
-5. Return a claim-source map.
-
-## Output
-Return PrestaShop copy, marketplace copy, FAQ, short graphic messages, missing fields and status `PASS` or `HOLD`.
-
-## Limits
-Do not add medical, absolute, guaranteed or unsupported safety claims. Do not publish content.
+## Procedure
+1. Verify exact SKU, brand, approved function, usage, limitations, storage and safety data.
+2. Reuse claim-source ledger and existing copy; write only requested channels.
+3. Keep technical meaning consistent and distinguish marketing language from measured benefits.
+4. Flag missing mandatory details instead of filling them; do not imply unverified fish safety, guaranteed efficacy or legal approval.
+5. Return draft copy, claim-source mapping, gaps and DRAFT/HOLD.
+6. No publication or competitor text copying.

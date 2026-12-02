@@ -13,6 +13,6 @@ Brak zatwierdzonych definicji w tej domenie. Nie jest to brak wszystkich lokalny
 | offer-integrity | commerce | P2 | GAP |
 | stock-sync | commerce | P2 | GAP |
 | api-tooling | commerce | P2 | CANDIDATE |
-| marketplace-order-sync | commerce | P2 | GAP |
+| marketplace-order-sync | commerce | P0 | DRAFT |
 
 Szczegóły, konkretne źródła i ścieżki kandydatów: [centralna mapa kompetencji](../../registry/capabilities.json). Status źródła nie dowodzi aktywacji ani skuteczności w runtime.
