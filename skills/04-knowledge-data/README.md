@@ -16,7 +16,7 @@ Pozyskiwanie dokumentów, wiarygodność, deduplikacja, bazy i kontrakty danych.
 |---|---|---|---|
 | data-contracts | hermes | P0 | CANONICAL_SOURCE |
 | document-ingestion | hermes | P0 | CANDIDATE |
-| knowledge-dedup | hermes | P0 | CANDIDATE |
+| knowledge-dedup | hermes | P0 | DRAFT |
 | airtable-access | hermes | P2 | CANONICAL_SOURCE |
 | knowledge-retrieval-quality | hermes | P0 | CANDIDATE |
 

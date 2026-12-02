@@ -1,35 +1,15 @@
 ---
 name: 7dejv-readiness-status-calculator
-description: Calculate 7DEJV repository readiness statuses from machine-readable evidence rather than manual claims. Use after CI, audits, runtime tests or release preparation.
+description: Assess source, test, runtime and deployment readiness using existing evidence records.
 ---
 
-# 7DEJV Readiness Status Calculator
-
-## Inputs
-- repository registries,
-- CI and audit results,
-- benchmark evidence,
-- runtime and deployment evidence,
-- readiness rule set.
+# 7dejv-readiness-status-calculator
 
 ## Procedure
-1. Evaluate every readiness condition independently.
-2. Require explicit evidence paths or CI results.
-3. Apply dependency rules between statuses.
-4. Downgrade stale or unsupported claims.
-5. Produce current status, missing evidence and next required actions.
-
-## Output
-Return readiness statuses, evidence, blockers, calculated timestamp and status `PASS` or `HOLD`.
-
-## Errors and stop conditions
-Return `HOLD` when evidence is absent, stale or contradictory. Never infer runtime readiness from design artifacts.
-
-## Limits
-Do not set `PRODUCTION_READY` unless runtime, security, rollback and end-to-end requirements all pass.
-
-## Examples
-Passing static CI can establish `STATIC_VALIDATED`, but cannot establish `LOCAL_RUNTIME_TESTED`.
-
-## Tests and acceptance criteria
-Every positive readiness status must cite at least one existing evidence artifact and satisfy all prerequisite statuses.
+1. Read the exact target ref and applicable quality gate.
+2. Use scripts/foundation_readiness.py coverage with the actual profile; validate knowledge or decision records separately when relevant.
+3. Treat its output as source coverage only, not runtime proof.
+4. Verify actual CI, discovered skills, model behavior, end-to-end results, permissions and rollback independently.
+5. Missing/stale/mismatched evidence means HOLD; critical integrity/security failure means BLOCKED.
+6. Return evidence per level, timestamp, missing prerequisites and next check.
+7. Never claim production readiness from a local test.

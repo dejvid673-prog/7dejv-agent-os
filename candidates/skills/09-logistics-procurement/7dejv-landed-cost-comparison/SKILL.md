@@ -1,31 +1,20 @@
 ---
 name: 7dejv-landed-cost-comparison
-description: "Compare equivalent supplier offers using specification, packaging, delivery, total landed cost and risk."
+description: Compare equivalent supplier quotations by landed cost per usable unit and procurement risk.
 ---
 
-# 7dejv-landed-cost-comparison
+# Landed cost
 
-Status: HOLD — authored candidate; not installed.
-
-## Inputs
-Product specification, SKU/EAN where available, quantity, purity or quality spec, supplier quotes, VAT, delivery, currency, MOQ, lead time.
+Status: HOLD - candidate; not installed.
 
 ## Procedure
-1. Check like-for-like units, product grade and packaging; compare only valid dated quotations.
-2. Normalize purchase price, shipping, fees, packaging and required testing per usable unit; label unknown costs.
-3. Compare minimum order, expiry, quality proof, supplier risk and inventory exposure; include alternative suppliers.
-4. Rank feasible offers by landed unit cost and risk; show what evidence is missing before purchase.
+1. Record dated source, supplier, SKU/EAN, grade/purity, pack size, MOQ, lead time and usable quantity. Group only independently verified equivalents. Record tax treatment and currency; don't mix gross/net.
+2. Use existing offer-analysis helper for simple gross delivered retail price; landed cost adds confirmed freight, fees, packaging, testing, loss and other relevant charges. Use explicit allocation and decimal arithmetic. Unknown costs are null, not zero; show partial totals separately.
+3. Compare equivalent quotes on same currency/tax basis and per usable kg/l/unit. Include expiry, quality evidence and stock risk. For comparable Polish retail offers verify current Allegro price, delivery and unit cost.
+4. Verify calculations independently; report missing data and quote expiry before ranking. No purchasing action.
 
 ## Output
-Supplier comparison with source, date, SKU/EAN, units, total cost, uncertainty and recommendation.
+Comparable totals, per-unit basis, EAN/unknown, source date, cost components, uncertainty and HOLD where incomplete.
 
 ## Limits
-No purchase action. No unverified equivalence, no missing costs treated as zero.
-
-## Acceptance cases (not executed)
-- 25 kg and 1 kg offers: normalize to kg.
-- Different purity grades: do not compare as equivalent.
-- Unknown shipping: mark incomplete.
-
-## References
-- https://github.com/alirezarezvani/claude-skills/tree/main/business-operations
+No invented exchange rates, quality equivalence or missing cost assumptions.

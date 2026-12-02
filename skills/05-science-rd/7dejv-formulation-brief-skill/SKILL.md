@@ -1,18 +1,18 @@
 ---
 name: 7dejv-formulation-brief-skill
-description: Build a functional R&D brief for an independent STAW EXPERT product from approved evidence and business requirements. Use after composition research and before laboratory review.
+description: Turn verified composition evidence into a scoped STAW EXPERT laboratory R&D brief.
 ---
 
-# 7DEJV Formulation Brief Skill
+# Formulation brief
 
-## Steps
-1. Define the customer problem, target effect, product form and use conditions.
-2. List required functions and candidate ingredient roles.
-3. Prepare safe, economic and premium concept variants.
-4. Record compatibility questions, regulatory risks and missing tests.
+## Procedure
+1. Reuse the composition evidence ledger; identify customer problem, measurable target, species/use context, product form and commercial constraints.
+2. Map each intended function to supported ingredient roles; classify evidence versus hypothesis. Exclude unsupported safety claims. Compare concept variants only if evidence and feasibility justify them, not to fill a quota.
+3. Record chemical compatibility, raw-material identity/purity, stability, storage/packaging, CLP/SDS and applicable product classification questions. Keep uncertain costs and supply constraints visible.
+4. Define validation endpoints, review gates, stop conditions and evidence required for fish/environmental safety. Handoff to qualified laboratory/reviewer.
 
 ## Output
-Return an R&D brief, concept variants, required evidence and status `LAB ONLY`, `HOLD` or `READY FOR LAB REVIEW`.
+LAB ONLY/HOLD/READY FOR LAB REVIEW brief, concept rationale, evidence links, gaps and next tests. Distinguish requirements from measured results.
 
 ## Limits
-Do not approve a production formula or claim laboratory validation.
+No approved recipe, customer dosage, unverified efficacy or production release.

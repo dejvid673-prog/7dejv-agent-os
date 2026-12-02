@@ -1,31 +1,21 @@
 ---
 name: 7dejv-shipment-reconciliation
-description: "Audit paid orders against shipment creation, carrier handover and delivery events without external writes."
+description: Reconcile paid orders and expected parcels with labels, handover scans and SLA evidence.
 ---
 
-# 7dejv-shipment-reconciliation
+# Shipment reconciliation
 
-Status: HOLD — authored candidate; not installed.
-
-## Inputs
-Order and fulfillment exports, carrier tracking events, timestamps, account/channel scope, expected dispatch rules and source coverage.
+Status: HOLD - candidate; not installed.
 
 ## Procedure
-1. Normalize identifiers, account boundaries and timestamps; deduplicate events without collapsing separate parcels.
-2. Join expected fulfillment to labels and handover scans; classify unpaid, ready, label only, handed over, delivered and unknown.
-3. Calculate aging only from a documented start timestamp; identify missing or conflicting events, multiple parcels and SLA exceptions.
-4. Prioritize actionable cases; provide evidence and safe next actions without changing shipment state.
+1. Use authorized read-only exports from OMS/order and carrier systems. Record account/channel, snapshot time, dispatch SLA and completeness of each feed. Use existing carrier/API adapters; do not create a parallel order store.
+2. Join on account/channel/order/parcel identity; normalize timestamps and deduplicate events by stable source event ID. Preserve multiple parcels; flag unknown parcel mapping or tracking conflicts rather than merging orders.
+3. Classify unpaid, no label, label only, handed over, delivered and unknown at parcel grain. An order is fully handed over/delivered only if every expected parcel qualifies and coverage is known. Missing carrier feed does not mean no scan.
+4. Age exceptions from the documented dispatch-ready timestamp and cutoff. Distinguish carrier event time from import time. Return compact counts and exception IDs, with private evidence references, not customer data.
+5. Verify totals against source counts. Recommend next checks; no booking or fulfillment changes.
 
 ## Output
-Reconciliation counts, aging buckets, unmatched records, evidence and exception queue.
+Account-scoped reconciliation, parcel/order totals, aging, unknown coverage, conflicts and exception queue.
 
 ## Limits
-No booking, cancellation, status write, customer contact or PII export. A label is not proof of dispatch.
-
-## Acceptance cases (not executed)
-- Label exists but no carrier scan: classify label only.
-- Two accounts share order ID: preserve account key.
-- Missing tracking feed: mark unknown.
-
-## References
-- https://developer.allegro.pl/documentation/
+No customer contact, status mutation, booking, cancellation or PII export.

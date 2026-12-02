@@ -7,6 +7,7 @@ It uses only the Python standard library so it can run on a clean GitHub Actions
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -16,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ERRORS: list[str] = []
 WARNINGS: list[str] = []
 
-NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SECRET_PATTERNS = {
     "private-key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "github-token": re.compile(r"\bgh[pousr]_[A-Za-z0-9_]{30,}\b"),
@@ -114,57 +115,104 @@ def validate_repository_registry() -> None:
 
 
 def parse_frontmatter(text: str, path: Path) -> dict[str, str]:
+    """Bounded metadata reader for the repository's scalar/indented YAML subset.
+
+    Not a general YAML parser; runtime-specific validation is still required.
+    """
+    rel = path.relative_to(ROOT)
     if not text.startswith("---\n"):
-        error(f"{path.relative_to(ROOT)}: missing YAML frontmatter start")
+        error(f"{rel}: missing YAML frontmatter start")
         return {}
     try:
         end = text.index("\n---\n", 4)
     except ValueError:
-        error(f"{path.relative_to(ROOT)}: missing YAML frontmatter end")
+        error(f"{rel}: missing YAML frontmatter end")
         return {}
     values: dict[str, str] = {}
+    blocks: dict[str, list[str]] = {}
+    active = None
     for raw in text[4:end].splitlines():
         if not raw.strip() or raw.lstrip().startswith("#"):
             continue
-        if ":" not in raw:
+        if raw[0].isspace():
+            if active in blocks:
+                blocks[active].append(raw.strip())
+            elif active in ("name", "description") or active is None:
+                error(f"{rel}: unsupported indentation in required metadata")
+            # Other fields (e.g. nested metadata) are not interpreted here.
             continue
-        key, value = raw.split(":", 1)
-        values[key.strip()] = value.strip().strip('"\'')
+        match = re.fullmatch(r"([a-zA-Z][a-zA-Z0-9_-]*):[ \t]*(.*)", raw)
+        if not match:
+            error(f"{rel}: unsupported top-level frontmatter line")
+            active = None
+            continue
+        key, value = match.groups()
+        active = key
+        if key in values:
+            error(f"{rel}: duplicate top-level metadata key {key}")
+            active = None
+            continue
+        values[key] = value.strip()
+        if values[key] in (">", ">-", ">+", "|", "|-", "|+"):
+            blocks[key] = []
+    for key, lines in blocks.items():
+        values[key] = (" " if values[key].startswith(">") else "\n").join(lines).strip()
+    for key in ("name", "description"):
+        value = values.get(key, "")
+        if len(value) >= 2 and value[0] in ("'", '"') and value[-1] == value[0]:
+            values[key] = value[1:-1].strip()
+        elif value.startswith(("'", '"')):
+            error(f"{rel}: unclosed quoted metadata value for {key}")
     return values
 
 
-def validate_skills() -> None:
+def validate_skills() -> dict:
     skills_root = ROOT / "skills"
     if not skills_root.is_dir():
         error("missing skills directory")
-        return
-
+        return {}
     seen_names: dict[str, Path] = {}
+    seen_descriptions: dict[str, Path] = {}
+    metrics = {"skills": 0, "metadata_description_chars": 0,
+               "descriptions_over_200_chars": 0, "normalized_body_bytes": 0}
     skill_files = sorted(skills_root.rglob("SKILL.md"))
     if not skill_files:
         error("no canonical skills found")
-        return
+        return metrics
 
     for path in skill_files:
         text = path.read_text(encoding="utf-8")
         frontmatter = parse_frontmatter(text, path)
         name = frontmatter.get("name", "")
         description = frontmatter.get("description", "")
+        rel = path.relative_to(ROOT)
+        metrics["skills"] += 1
+        metrics["metadata_description_chars"] += len(description)
+        metrics["descriptions_over_200_chars"] += int(len(description) > 200)
+        parts = text.split("\n---\n", 1)
+        if len(parts) == 2:
+            metrics["normalized_body_bytes"] += len(parts[1].encode("utf-8"))
         if not name:
-            error(f"{path.relative_to(ROOT)}: missing frontmatter name")
-        elif not NAME_RE.fullmatch(name):
-            error(f"{path.relative_to(ROOT)}: invalid skill name {name!r}")
+            error(f"{rel}: missing frontmatter name")
+        elif len(name) > 64 or not NAME_RE.fullmatch(name):
+            error(f"{rel}: invalid skill name")
         elif name in seen_names:
-            error(
-                f"duplicate canonical skill name {name!r}: "
-                f"{seen_names[name].relative_to(ROOT)} and {path.relative_to(ROOT)}"
-            )
+            error(f"duplicate canonical skill name: {rel} and {seen_names[name].relative_to(ROOT)}")
         else:
             seen_names[name] = path
-        if not description:
-            error(f"{path.relative_to(ROOT)}: missing frontmatter description")
+        if not description or description in ("null", "~", "[]", "{}"):
+            error(f"{rel}: missing frontmatter description")
+        elif len(description) > 1024:
+            error(f"{rel}: description exceeds 1024 characters")
+        else:
+            normalized = " ".join(description.casefold().split())
+            if normalized in seen_descriptions:
+                warning(f"{rel}: exact duplicate description with {seen_descriptions[normalized].relative_to(ROOT)}")
+            else:
+                seen_descriptions[normalized] = path
         if name and path.parent.name != name:
-            error(f"{path.relative_to(ROOT)}: folder name differs from skill name {name!r}")
+            error(f"{rel}: folder name differs from skill name")
+    return metrics
 
 
 def validate_required_paths() -> None:
@@ -207,10 +255,15 @@ def scan_high_confidence_secrets() -> None:
 
 
 def main() -> int:
-    validate_required_paths()
-    validate_repository_registry()
-    validate_skills()
-    scan_high_confidence_secrets()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--skills-only", action="store_true", help="metadata checks and size metrics only")
+    args = parser.parse_args()
+    if not args.skills_only:
+        validate_required_paths()
+        validate_repository_registry()
+    metrics = validate_skills()
+    if not args.skills_only:
+        scan_high_confidence_secrets()
 
     for item in WARNINGS:
         print(f"WARNING: {item}")
@@ -223,6 +276,8 @@ def main() -> int:
                 "status": "PASS" if not ERRORS else "BLOCKED",
                 "errors": len(ERRORS),
                 "warnings": len(WARNINGS),
+                "scope": "skills_metadata_only" if args.skills_only else "repository",
+                "skill_metrics": metrics,
             },
             sort_keys=True,
         )

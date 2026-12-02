@@ -1,36 +1,18 @@
 ---
 name: 7dejv-json-schema-hardener
-description: Strengthen 7DEJV JSON Schema contracts by replacing loose types with explicit enums, required fields, structured objects, date formats and conditional business rules. Use before routing, runtime integration or schema approval.
+description: Repair ambiguous JSON Schema contracts with tested, backward-compatible constraints.
 ---
 
-# 7DEJV JSON Schema Hardener
-
-## Inputs
-- current JSON Schema,
-- workflow stages and statuses,
-- sample valid and invalid records,
-- compatibility requirements.
+# JSON Schema hardener
 
 ## Procedure
-1. Identify unconstrained strings, arrays and objects.
-2. Add enums, patterns, formats and required fields.
-3. Define reusable `$defs` for evidence, risks and approvals.
-4. Add conditional rules for human approval and terminal stages.
-5. Set `additionalProperties` deliberately.
-6. Add schema version and migration notes.
-7. Validate representative positive and negative examples.
+1. Inspect the owning contract, declared dialect, actual consumers, fixtures and installed validator. Do not create a replacement schema for a product owned elsewhere.
+2. Identify concrete observed invalid inputs or missing business constraints. Change only affected fields. Use explicit required fields, enums, types, conditional rules and additionalProperties as appropriate; distinguish missing, null and empty.
+3. Check all existing valid fixtures plus boundary/negative cases in the same dialect. Verify format checking is actually enabled. Compare old/new acceptance; classify breaking changes and propose migration before rollout.
+4. Keep semantic authorization and evidence verification at the execution boundary, not solely in JSON Schema.
 
 ## Output
-Return the hardened schema, compatibility classification, migration requirements, unresolved risks and validation results.
-
-## Errors and stop conditions
-Return `HOLD` when workflow semantics are ambiguous. Return `BLOCKED` when a breaking change has no migration plan.
+Minimal diff, compatibility findings, exact test commands/results, migration/rollback and HOLD when execution evidence is missing.
 
 ## Limits
-Do not silently remove supported data. Do not treat a generic object as a complete contract. Do not approve the schema without executable tests.
-
-## Examples
-A `stage` field should use an enum, and an approval object should require decision, reviewer and reviewed timestamp when present.
-
-## Tests and acceptance criteria
-The schema passes when valid fixtures are accepted, invalid fixtures are rejected and registry values match schema enums.
+No destructive normalization, invented required values, permission changes or deployment.

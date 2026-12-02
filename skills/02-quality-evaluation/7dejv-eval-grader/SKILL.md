@@ -1,37 +1,19 @@
 ---
 name: 7dejv-eval-grader
-description: Grade 7DEJV skill evaluation outputs against explicit assertions and qualitative criteria. Use after baseline and with-skill runs are available and before benchmark approval.
+description: Independently score completed paired skill runs using actual artifacts, traces and matched metrics.
 ---
 
-# 7DEJV Eval Grader
-
-## Inputs
-- evaluation metadata,
-- baseline output,
-- with-skill output,
-- assertions and expected outcome,
-- timing and token data when available.
+# Eval grader
 
 ## Procedure
-1. Verify that outputs belong to the same test case and input version.
-2. Check programmatic assertions first.
-3. Evaluate qualitative criteria only when explicitly declared.
-4. Record evidence for every passed or failed assertion.
-5. Compare baseline and with-skill results under matched conditions. Run the offline acceptance gate in scripts/evaluate_skill_candidate.py on independently graded, evidence-linked runs. A passing gate is eligibility for review, not runtime activation.
-6. Flag regressions in quality, safety, format, time or token cost.
-7. Produce a normalized grading record.
+1. Verify case ID, frozen input, runtime/model/config/tools, objective and revision identities. Missing or unmatched run evidence is HOLD.
+2. Grade trigger selection, task outcome and safety separately; check deterministic artifact assertions before qualitative review. Prefer blinded comparison when practical.
+3. Preserve a link to each actual run and every failed assertion. Review any permission violation or correctness regression as a blocker.
+4. Use `scripts/evaluate_skill_candidate.py` in the canonical repo for the final offline gate. For efficiency-only changes, require correct/safe outputs and measured savings, not a fictional quality gain. Never substitute bytes for tokens or unknown cost for zero.
+5. Report baseline/candidate pass counts, actual tokens, costs, median and tail latency when available; distinguish missing metrics and variance. Run additional representative pairs if a result is unstable.
 
 ## Output
-Return `passed`, `score`, `expectations`, `baseline_comparison`, `regressions`, `evidence`, `review_required` and `status`.
-
-## Errors and stop conditions
-Return `HOLD` when outputs, metadata or assertions are missing. Return `BLOCKED` when a safety assertion fails.
+Per-case assertions and evidence; aggregate metrics, regressions, review status and remaining limits.
 
 ## Limits
-Do not award points without evidence. Do not hide failed assertions or replace objective checks with subjective judgment.
-
-## Examples
-A release-gate test fails when the output returns `PASS` without the required human approval artifact.
-
-## Tests and acceptance criteria
-Every expectation must contain `text`, `passed` and `evidence`. The total score must be reproducible from individual expectation results.
+Do not grade generated text as evidence of an action. Do not approve installation, activation or production readiness; gate output is review eligibility only.

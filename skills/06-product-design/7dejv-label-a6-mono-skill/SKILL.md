@@ -1,19 +1,15 @@
 ---
 name: 7dejv-label-a6-mono-skill
-description: Prepare the content structure and print brief for a black-and-white A6 rear label for STAW EXPERT products. Use after all required product, usage, safety and producer fields are approved.
+description: Prepare a monochrome A6 rear-label draft from reviewed product and legal information.
 ---
 
-# 7DEJV Label A6 Mono Skill
+# 7dejv-label-a6-mono-skill
 
-## Steps
-1. Verify required fields are present and approved.
-2. Arrange application, instructions, limitations, storage, producer, batch and date fields.
-3. Optimize for 105 x 148 mm monochrome label printing.
-4. Flag text-density, contrast and missing-regulatory-data risks.
-5. Require a physical print test.
-
-## Output
-Return ordered label content, layout zones, print assumptions, missing data and status `DRAFT`, `HOLD` or `READY FOR PRINT TEST`.
-
-## Limits
-Do not invent ingredients, usage instructions, warnings or producer data. Do not declare the label production-ready before a physical test and human review.
+## Procedure
+1. Check exact SKU, pack size, approved usage/safety/producer data and applicable classification.
+2. Use 105 x 148 mm only if the requested format is A6; verify actual printable area, margins, contrast and minimum text legibility.
+3. Include mandatory warnings/pictograms and traceability fields as applicable; monochrome must not override legal color requirements.
+4. Preserve approved wording and flag missing fields.
+5. Return ordered content, layout assumptions and DRAFT/HOLD/READY FOR PRINT TEST.
+6. Require rendered-file and physical print checks plus human review.
+7. No invented warnings, dosage or print-ready claim.

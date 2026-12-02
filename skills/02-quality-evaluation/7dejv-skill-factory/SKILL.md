@@ -1,33 +1,23 @@
 ---
 name: 7dejv-skill-factory
-description: Create, improve, test and audit Agent Skills for 7DEJV. Use whenever a workflow or agent needs a new SKILL.md, an existing skill needs optimization, or skill triggering, tests, safety and repository compliance must be evaluated.
+description: Create or revise a reusable Agent Skill and verify its benefit against the current workflow.
 ---
 
-# 7DEJV Skill Factory
+# Skill factory
+
+## Inputs
+User goal, target host/repo, existing skill (if any), representative tasks and permitted tools.
 
 ## Procedure
-1. Search canonical registries, installed capabilities and trusted upstream catalogs. Prefer a suitable existing skill to new code; record a pinned source, full-package license/security review and overlap decision.
-2. Capture intent, triggering contexts, expected output and dependencies.
-3. Define the input/output contract and stop conditions.
-4. Create or selectively adapt a self-contained skill folder with `SKILL.md`. Keep the description targeted and the body concise; defer detailed references or scripts until needed.
-5. Add realistic positive, boundary and negative test prompts.
-6. Compare matched baseline and candidate runs with the same model, configuration, inputs, tools and budget. Use scripts/evaluate_skill_candidate.py for the offline acceptance gate; do not treat fixture tests as behavior evals.
-7. Improve the skill and repeat the audit.
-8. Prepare a report and PR.
-
-## Required checks
-- valid YAML frontmatter,
-- unique lowercase hyphenated name,
-- precise triggering description,
-- minimal permissions,
-- no secrets or client data,
-- no copied external code without full-package license and security review,
-- no bulk installation or automatic update of unreviewed sources,
-- no destructive behavior,
-- measurable success criteria.
-
-## Output
-Return the created paths, test coverage, findings, unresolved risks and status: `DRAFT`, `TESTING`, `HOLD`, `BLOCKED`, `READY_FOR_REVIEW` or `APPROVED`.
+1. Inspect the target instructions and current skill registry; reuse a suitable skill or native creator. Compare any external candidate at a pinned revision, including license, scripts, dependencies and permissions.
+2. Identify the recurring failure or wasted work. For a simple edit, patch the existing skill; use the contract builder only if the workflow is ambiguous. Do not create another variant of the same capability.
+3. Write a narrow description with clear trigger boundaries. Put reusable decisions in SKILL.md, deterministic steps in tested scripts, and detailed examples/references in files loaded only when needed. Prefer native tools over new wrappers.
+4. Use the existing eval generator for realistic trigger/non-trigger, outcome and safety cases. Compare the old version (or no skill) with the revision under matched model, tools, inputs and budgets; grade actual artifacts/traces independently.
+5. Apply the repository's `scripts/evaluate_skill_candidate.py` when available. Choose quality or efficiency objective before running. A syntax pass or smaller file is not proof of better behavior. Revise failed cases without tuning on held-out cases.
+6. Deliver an isolated diff, provenance, measured results, remaining risks and activation instructions. If runtime/evidence is missing, record HOLD and finish independent offline work.
 
 ## Limits
-Do not overwrite an approved skill without a versioned review. Do not copy external code without license and security checks. Do not store secrets, widen permissions or mark a skill `APPROVED` without completed tests and human approval.
+No extra permission, paid execution, automatic import, installation or activation implied. Preserve existing approval/security rules and version history. Do not turn routine user requests into skill-development tasks.
+
+## Output
+Changed paths, old/new versions, test evidence, review status and next action.

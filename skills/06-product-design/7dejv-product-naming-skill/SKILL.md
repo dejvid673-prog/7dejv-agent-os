@@ -1,19 +1,14 @@
 ---
 name: 7dejv-product-naming-skill
-description: Create independent STAW EXPERT product names and assess similarity risk. Use after product function is approved and before descriptions or labels are created.
+description: Propose distinct product names based on an approved function and brand scope.
 ---
 
-# 7DEJV Product Naming Skill
+# 7dejv-product-naming-skill
 
-## Steps
-1. Extract approved function, audience and brand constraints.
-2. Generate functional, premium and technical naming directions.
-3. Check spelling, pronunciation, meaning and similarity to known competitor names supplied in the record.
-4. Reject confusing or overly similar options.
-5. Return a short rationale for each candidate.
-
-## Output
-Return proposed names with `LOW RISK`, `REVIEW` or `REJECT` and a recommended shortlist.
-
-## Limits
-Do not claim trademark clearance. Do not create names by making minor edits to a competitor name.
+## Procedure
+1. Reuse approved product brief and existing name catalog.
+2. Generate distinct naming directions suited to customer and language; reject confusing similarities and unsupported implied claims.
+3. Check relevant competitor names and trademark databases when current verification is requested or consequential.
+4. Document search scope/date and limitations; no legal clearance claim.
+5. Return shortlist with reasoning and LOW OBSERVED RISK/REVIEW/REJECT.
+6. Preserve existing product identifiers and do not rename live offers.
