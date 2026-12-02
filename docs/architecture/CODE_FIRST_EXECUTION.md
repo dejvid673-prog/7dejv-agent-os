@@ -39,3 +39,7 @@ YAML support requires an already available PyYAML runtime; no dependencies auto-
 - https://github.com/openclaw/mcporter
 
 No runtime config change, connector disablement, install, or production performance claim is implied by these files.
+
+## Browser implementation pilot
+
+See [BROWSER_BATCH.md](BROWSER_BATCH.md) for the real Chrome/Playwright DOM projection benchmark, dynamic pagination fixture and read-only public sandbox comparison. Use the existing runtime; no new browser MCP or gateway. Scope remains test-only until host-specific runtime evidence and review exist.

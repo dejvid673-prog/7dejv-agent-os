@@ -48,3 +48,7 @@ code_first.py inventories CLI availability, audits MCP configuration and schema 
 ## Capability census
 
 capability_census.py compares a saved API Markdown inventory with complete MCP discovery JSON pages and optionally a prior discovery export. Distinguishes API counts, exact mappings, previews and registered tools. No execution or permission claim. Keep real exports private.
+
+## Browser batch
+
+browser_batch.mjs uses an existing Playwright/Chrome installation for compact DOM projection, bounded offline HTML extraction, synthetic benchmark and dynamic workflow tests, plus a two-page public sandbox smoke test. See [browser pilot](../docs/architecture/BROWSER_BATCH.md). Run node --test tests/test_browser_batch.mjs for pure input-contract checks; browser integration tests need the installed runtime. No new service, login or browser profile reuse.

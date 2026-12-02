@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validateSpec } from '../scripts/browser_batch.mjs';
+const sample={row:'.product',fields:[{name:'name',selector:'h3'},{name:'id',selector:'a',attr:'data-id'}]};
+test('normalizes bounded spec',()=>assert.deepEqual(validateSpec(sample),{...sample,minRows:1}));
+test('rejects invalid spec',()=>assert.throws(()=>validateSpec(null)));
+test('rejects missing fields',()=>assert.throws(()=>validateSpec({...sample,fields:[]})));
+test('rejects duplicate names',()=>assert.throws(()=>validateSpec({...sample,fields:[sample.fields[0],sample.fields[0]]})));
+test('rejects input-value access',()=>assert.throws(()=>validateSpec({...sample,fields:[{name:'value',selector:'input',attr:'value'}]})));
+test('rejects reserved property',()=>assert.throws(()=>validateSpec({...sample,fields:[{name:'constructor',selector:'a'}]})));
+test('rejects chained locator syntax',()=>assert.throws(()=>validateSpec({...sample,row:'a >> span'})));
+test('rejects row budget',()=>assert.throws(()=>validateSpec({...sample,minRows:201})));
+test('rejects oversized selector',()=>assert.throws(()=>validateSpec({...sample,row:'x'.repeat(257)})));
+test('does not pass through arbitrary instructions',()=>assert.deepEqual(validateSpec({...sample,script:'not executable'}),{...sample,minRows:1}));

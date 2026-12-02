@@ -45,7 +45,11 @@ class BatchTests(unittest.TestCase):
             prefix="skills/7dejv-code-first-execution/"
             self.assertIn(prefix+"scripts/capability_census.py",z.namelist())
             self.assertIn(prefix+"evals/evals.json",z.namelist())
-            self.assertEqual(json.loads(z.read("plugin.json"))["version"],"0.1.1")
+            self.assertIn(prefix+"scripts/browser_batch.mjs",z.namelist())
+            self.assertIn(prefix+"templates/browser/browser-plan.json",z.namelist())
+            self.assertIn(prefix+"templates/browser/browser-sample.html",z.namelist())
+            self.assertIn(prefix+"docs/architecture/BROWSER_BATCH.md",z.namelist())
+            self.assertEqual(json.loads(z.read("plugin.json"))["version"],"0.1.2")
         hashes=json.loads((self.root/"release"/"SOURCE-HASHES.json").read_text(encoding="utf-8"))
         self.assertIn("scripts/capability_census.py",hashes)
         with self.assertRaises(ValueError): p.build(Path(__file__).resolve().parents[1],self.root/"release")

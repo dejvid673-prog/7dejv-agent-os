@@ -23,6 +23,10 @@ def build(root, dest):
       "scripts/code_first.py": root / "scripts/code_first.py",
       "scripts/workspace_batch.py": root / "scripts/workspace_batch.py",
       "scripts/capability_census.py": root / "scripts/capability_census.py",
+      "scripts/browser_batch.mjs": root / "scripts/browser_batch.mjs",
+      "templates/browser/browser-plan.json": root / "templates/browser/browser-plan.json",
+      "templates/browser/browser-sample.html": root / "templates/browser/browser-sample.html",
+      "docs/architecture/BROWSER_BATCH.md": root / "docs/architecture/BROWSER_BATCH.md",
       "evals/evals.json": root / "candidates/skills/11-engineering-automation" / SKILL / "evals/evals.json",
       "docs/architecture/CODE_FIRST_EXECUTION.md": root / "docs/architecture/CODE_FIRST_EXECUTION.md",
     }
@@ -40,7 +44,7 @@ def build(root, dest):
         shutil.copyfile(source,target)
         hashes[rel] = hashlib.sha256(target.read_bytes()).hexdigest()
     manifest = {"$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-                "name":NAME,"version":"0.1.1",
+                "name":NAME,"version":"0.1.2",
                 "description":"Test-only 7DEJV read-only code-first workflow and bounded batch extraction."}
     (plugin / "plugin.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     market = dest / ".agents/plugins"

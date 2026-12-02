@@ -28,3 +28,7 @@ Official references checked 2026-12-02:
 - https://developers.openai.com/plugins/build/plugins
 
 A local package smoke test is not a Work runtime test. No evidence yet of automatic discovery or reduced OpenAI credits.
+
+## Browser pilot (v0.1.2)
+
+The bundle includes scripts/browser_batch.mjs, templates/browser and docs/architecture/BROWSER_BATCH.md under its skill directory. Use an existing reviewed Node/Playwright runtime if the host supports it. Test offline extract, selftest, bench and workflow; public demo is explicitly restricted to Books to Scrape. No arbitrary live website, authentication, CDP attachment or global browser setting change is included. Work must use supported tools; the package does not change its built-in browser or limits.
