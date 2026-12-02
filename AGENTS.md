@@ -43,6 +43,18 @@ Historical sources are pinned in `docs/archive/source-manifest.json`. Treat hist
 7. Run available static validation/tests and preserve evidence.
 8. Report changed paths, tests, failures, risks and the next step.
 
+## Context and token efficiency
+
+Apply these rules to all canonical agents, skills and workflows without copying them into each artifact:
+
+- Route by registry metadata first; load only selected instructions and necessary references. Use one accountable owner and the smallest sufficient tool set.
+- Reuse evidence keyed by repository/ref, input digest, relevant configuration and freshness. Inspect changed paths first; expand scope when dependencies, safety, acceptance criteria or stale evidence require it.
+- Prefer deterministic scripts, native filters, pagination, field projection and structured validation. Pass bounded, redacted results and evidence pointers to the model, not entire raw payloads or repeated logs.
+- Keep handoffs to goal, scope, state, evidence references, blockers and next action. Persist checkpoints before budget exhaustion; resume from verified state. Bound retries and stop when acceptance criteria pass or a blocker is established.
+- Use the model-routing policy. Record observed token usage and quality under matched conditions where available; unknown usage is unknown, not zero. Never sacrifice mandatory evidence, security, scientific review or required regression coverage to save tokens.
+- For new or modified skills, keep the trigger precise and the core procedure concise; defer optional examples and reference material. Preserve contracts, safety limits, provenance and licenses. Check for overlap before adding instructions.
+- For other repositories, propose the same rules in their native instruction hierarchy and verify actual activation; do not assume cross-repository inheritance.
+
 ## Current external platform rule
 
 For behavior that depends on a current external API, SDK or platform, verify current official documentation during the task. Historical repository examples, old prompts and agent memory are supporting context, not authority for version-sensitive external behavior.
