@@ -1,0 +1,23 @@
+{
+  "contract_version": 1,
+  "profile_id": "allegro-operations-agent",
+  "role_id": "commerce",
+  "state": "DRAFT",
+  "capability_ids": [
+    "offer-integrity",
+    "stock-sync",
+    "api-tooling",
+    "marketplace-order-sync"
+  ],
+  "skill_ids": [],
+  "tool_grants": [],
+  "budget": {
+    "currency": "PLN",
+    "max_cost_minor": 0,
+    "max_tokens": 0,
+    "max_runtime_seconds": 1,
+    "max_attempts": 1
+  },
+  "model_policy": "deterministic-first",
+  "runtime_activation": "UNVERIFIED"
+}
