@@ -11,3 +11,5 @@ Nie instalować ani nie traktować jako kanoniczne. Sześć pierwszych procedur 
 
 - [7dejv-openlinker-order-audit](08-commerce-integrations/7dejv-openlinker-order-audit/SKILL.md) - HOLD, read-only order-flow audit.
 - [7dejv-knowledge-record-review](04-knowledge-data/7dejv-knowledge-record-review/SKILL.md) - HOLD, reuse knowledge contracts.
+
+- [7dejv-code-first-execution](11-engineering-automation/7dejv-code-first-execution/SKILL.md) - HOLD; offline evaluation only.

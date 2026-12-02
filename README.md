@@ -43,3 +43,7 @@ GitHub Actions uruchamia walidatory rejestrów, archiwum, domen, kandydatów i t
 ## Wspólny fundament wykonawczy
 
 [Architektura kontraktów](docs/architecture/OPERATING_FOUNDATION.md) · [Mapowanie na Hermes](docs/architecture/HERMES_RUNTIME_MAPPING.md) · [Uprawnienia](policies/runtime-access.md) · [Routing modeli](policies/model-routing.md) · [Przykłady offline](templates/foundation/README.md). Nie powielamy natywnej kolejki Hermes Kanban. Fabryka tworzy wyłącznie profile DRAFT; wszystkie integracje wymagają osobnej walidacji runtime.
+
+## Plugin Suite — wspolne rozszerzenia
+
+[Mapa odpowiedzialnosci, kolejnosc i bramki jakosci](docs/architecture/PLUGIN_SUITE.md) — punkt startowy przed budowa rozszerzen OpenLinker, Hermes, Codex i Work. [Pilot](docs/architecture/WORKSPACE_PILOT.md) pozostaje testowy. Liczba endpointow API nie jest liczba aktywnych narzedzi MCP.

@@ -40,3 +40,11 @@ foundation_readiness.py reports source coverage for a draft profile and checks k
 ## Skill quality
 
 Run `python scripts/validate_repository.py --skills-only` for metadata and normalized size metrics. The parser supports this repository's metadata subset, not arbitrary YAML. `evaluate_skill_candidate.py` supports the default quality objective and an explicitly selected efficiency objective with matched actual evidence. See [the decision](../docs/decisions/skill-quality-correction-2026-12-02.md). No runtime activation is implied.
+
+## Code-first diagnostics
+
+code_first.py inventories CLI availability, audits MCP configuration and schema byte counts, recommends routes, projects JSON fields and benchmarks synthetic serialization. No execution authorization or runtime activation. See docs/architecture/CODE_FIRST_EXECUTION.md.
+
+## Capability census
+
+capability_census.py compares a saved API Markdown inventory with complete MCP discovery JSON pages and optionally a prior discovery export. Distinguishes API counts, exact mappings, previews and registered tools. No execution or permission claim. Keep real exports private.
