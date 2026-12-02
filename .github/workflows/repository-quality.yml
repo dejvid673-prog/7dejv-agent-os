@@ -37,3 +37,9 @@ jobs:
 
       - name: Validate schema documents
         run: python scripts/validate_schema_documents.py
+
+      - name: Validate archive boundary
+        run: python scripts/validate_archive.py
+
+      - name: Run deterministic regression tests
+        run: python -m unittest discover -s tests -v

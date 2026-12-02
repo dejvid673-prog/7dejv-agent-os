@@ -11,7 +11,7 @@ Current static quality gate. It:
 - checks that the Markdown repository index contains every registered repository;
 - validates canonical `skills/*/SKILL.md` frontmatter and duplicate skill names;
 - scans canonical text surfaces for a small set of high-confidence secret patterns;
-- deliberately excludes `sources/**` from active-instruction/secret enforcement because it is an immutable migration archive;
+- historical sources are stored in Git history and indexed in docs/archive/source-manifest.json; the current tree is scanned;
 - exits non-zero when blocking errors are found.
 
 Run from the repository root:
