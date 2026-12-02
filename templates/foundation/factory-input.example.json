@@ -1,0 +1,17 @@
+{
+  "profile_id": "fixture-worker",
+  "role_id": "hermes",
+  "capability_ids": [
+    "task-routing"
+  ],
+  "tool_grants": [
+    "repository:inspect"
+  ],
+  "budget": {
+    "currency": "PLN",
+    "max_cost_minor": 0,
+    "max_tokens": 12000,
+    "max_runtime_seconds": 600,
+    "max_attempts": 2
+  }
+}

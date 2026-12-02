@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://7dejv.local/schemas/agent-profile.schema.json",
+  "title": "7DEJV agent profile design",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "profile_id",
+    "role_id",
+    "state",
+    "capability_ids",
+    "skill_ids",
+    "tool_grants",
+    "budget",
+    "model_policy",
+    "runtime_activation"
+  ],
+  "properties": {
+    "contract_version": {
+      "enum": [
+        1
+      ]
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "role_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "state": {
+      "enum": [
+        "DRAFT"
+      ]
+    },
+    "capability_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "skill_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "tool_grants": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "max_cost_minor",
+        "max_tokens",
+        "max_runtime_seconds",
+        "max_attempts"
+      ],
+      "properties": {
+        "currency": {
+          "enum": [
+            "PLN",
+            "USD",
+            "EUR"
+          ]
+        },
+        "max_cost_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_runtime_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "model_policy": {
+      "enum": [
+        "deterministic-first"
+      ]
+    },
+    "runtime_activation": {
+      "enum": [
+        "UNVERIFIED"
+      ]
+    }
+  }
+}

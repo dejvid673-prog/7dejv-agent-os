@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "status": "DESIGN_ONLY",
+  "default": "DENY",
+  "tools": [
+    {
+      "id": "native-kanban",
+      "title": "Hermes Kanban CLI",
+      "binding_state": "CLI_HELP_OBSERVED",
+      "operations": [
+        {
+          "id": "inspect",
+          "effect": "read",
+          "eligible_roles": [
+            "hermes",
+            "quality",
+            "engineering"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "prepare-task",
+          "effect": "draft",
+          "eligible_roles": [
+            "hermes",
+            "quality"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "dispatch",
+          "effect": "external-write",
+          "eligible_roles": [
+            "hermes"
+          ],
+          "approval_required": true
+        },
+        {
+          "id": "complete-task",
+          "effect": "external-write",
+          "eligible_roles": [
+            "hermes",
+            "quality"
+          ],
+          "approval_required": true
+        }
+      ]
+    },
+    {
+      "id": "repository",
+      "title": "Repository access adapter",
+      "binding_state": "UNVERIFIED",
+      "operations": [
+        {
+          "id": "inspect",
+          "effect": "read",
+          "eligible_roles": [
+            "hermes",
+            "engineering",
+            "quality",
+            "security"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "prepare-change",
+          "effect": "draft",
+          "eligible_roles": [
+            "engineering",
+            "quality",
+            "hermes"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "merge",
+          "effect": "external-write",
+          "eligible_roles": [
+            "engineering"
+          ],
+          "approval_required": true
+        },
+        {
+          "id": "delete",
+          "effect": "destructive",
+          "eligible_roles": [
+            "engineering"
+          ],
+          "approval_required": true
+        }
+      ]
+    },
+    {
+      "id": "knowledge",
+      "title": "Private knowledge adapter",
+      "binding_state": "UNVERIFIED",
+      "operations": [
+        {
+          "id": "search",
+          "effect": "read",
+          "eligible_roles": [
+            "automation",
+            "commerce",
+            "customer",
+            "engineering",
+            "finance",
+            "hermes",
+            "logistics",
+            "procurement",
+            "product",
+            "quality",
+            "rd",
+            "sales",
+            "security"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "prepare-record",
+          "effect": "draft",
+          "eligible_roles": [
+            "hermes",
+            "rd",
+            "product",
+            "customer",
+            "quality"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "publish-record",
+          "effect": "external-write",
+          "eligible_roles": [
+            "hermes"
+          ],
+          "approval_required": true
+        }
+      ]
+    },
+    {
+      "id": "commerce",
+      "title": "Marketplace or store adapter",
+      "binding_state": "UNVERIFIED",
+      "operations": [
+        {
+          "id": "read-offers",
+          "effect": "read",
+          "eligible_roles": [
+            "sales",
+            "commerce",
+            "finance",
+            "quality"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "read-orders",
+          "effect": "read",
+          "eligible_roles": [
+            "commerce",
+            "logistics",
+            "finance",
+            "customer",
+            "quality"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "prepare-offer",
+          "effect": "draft",
+          "eligible_roles": [
+            "sales",
+            "commerce",
+            "product"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "publish-offer",
+          "effect": "external-write",
+          "eligible_roles": [
+            "commerce"
+          ],
+          "approval_required": true
+        },
+        {
+          "id": "change-stock",
+          "effect": "external-write",
+          "eligible_roles": [
+            "commerce"
+          ],
+          "approval_required": true
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Private finance adapter",
+      "binding_state": "UNVERIFIED",
+      "operations": [
+        {
+          "id": "read-costs",
+          "effect": "read",
+          "eligible_roles": [
+            "finance",
+            "sales",
+            "procurement",
+            "quality"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "prepare-reconciliation",
+          "effect": "draft",
+          "eligible_roles": [
+            "finance"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "post-transaction",
+          "effect": "external-write",
+          "eligible_roles": [
+            "finance"
+          ],
+          "approval_required": true
+        }
+      ]
+    },
+    {
+      "id": "shipping",
+      "title": "Carrier adapter",
+      "binding_state": "UNVERIFIED",
+      "operations": [
+        {
+          "id": "inspect",
+          "effect": "read",
+          "eligible_roles": [
+            "logistics",
+            "commerce",
+            "customer",
+            "quality"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "prepare-dispatch",
+          "effect": "draft",
+          "eligible_roles": [
+            "logistics"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "book-shipment",
+          "effect": "external-write",
+          "eligible_roles": [
+            "logistics"
+          ],
+          "approval_required": true
+        },
+        {
+          "id": "cancel-shipment",
+          "effect": "external-write",
+          "eligible_roles": [
+            "logistics"
+          ],
+          "approval_required": true
+        }
+      ]
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising adapter",
+      "binding_state": "UNVERIFIED",
+      "operations": [
+        {
+          "id": "inspect",
+          "effect": "read",
+          "eligible_roles": [
+            "sales",
+            "finance",
+            "quality"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "prepare-campaign",
+          "effect": "draft",
+          "eligible_roles": [
+            "sales"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "change-budget",
+          "effect": "spend",
+          "eligible_roles": [
+            "sales"
+          ],
+          "approval_required": true
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Public research adapter",
+      "binding_state": "UNVERIFIED",
+      "operations": [
+        {
+          "id": "search",
+          "effect": "read",
+          "eligible_roles": [
+            "hermes",
+            "rd",
+            "sales",
+            "product",
+            "security",
+            "procurement",
+            "customer",
+            "quality"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "prepare-evidence",
+          "effect": "draft",
+          "eligible_roles": [
+            "hermes",
+            "rd",
+            "product",
+            "security",
+            "quality"
+          ],
+          "approval_required": false
+        }
+      ]
+    },
+    {
+      "id": "automation",
+      "title": "Workflow adapter",
+      "binding_state": "UNVERIFIED",
+      "operations": [
+        {
+          "id": "inspect",
+          "effect": "read",
+          "eligible_roles": [
+            "automation",
+            "engineering",
+            "hermes",
+            "quality"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "prepare-workflow",
+          "effect": "draft",
+          "eligible_roles": [
+            "automation",
+            "engineering"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "activate",
+          "effect": "external-write",
+          "eligible_roles": [
+            "automation"
+          ],
+          "approval_required": true
+        }
+      ]
+    },
+    {
+      "id": "customer",
+      "title": "Customer support adapter",
+      "binding_state": "UNVERIFIED",
+      "operations": [
+        {
+          "id": "read-case",
+          "effect": "read",
+          "eligible_roles": [
+            "customer",
+            "quality"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "prepare-reply",
+          "effect": "draft",
+          "eligible_roles": [
+            "customer"
+          ],
+          "approval_required": false
+        },
+        {
+          "id": "send-reply",
+          "effect": "external-write",
+          "eligible_roles": [
+            "customer"
+          ],
+          "approval_required": true
+        }
+      ]
+    }
+  ]
+}
