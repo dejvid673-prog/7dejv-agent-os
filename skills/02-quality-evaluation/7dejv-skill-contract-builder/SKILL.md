@@ -11,7 +11,7 @@ description: Expand a draft 7DEJV skill into a complete execution contract with 
 3. Define an exact output structure and status model.
 4. List allowed tools, dependencies and permissions.
 5. Add error handling, partial-result behavior and stop conditions.
-6. Add positive, boundary, negative and safety examples.
+6. Add positive, boundary, negative and safety examples; keep optional detailed examples in referenced resources loaded on demand.
 7. Define measurable acceptance criteria and required tests.
 8. Identify unresolved assumptions for human review.
 
