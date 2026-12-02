@@ -1,0 +1,31 @@
+{
+  "v1": {
+    "passed": 1,
+    "total": 13,
+    "sha256": "45c291f21cef6febd128bf4cb2955f7c5f26c791987d48d0d73a5c1f2a5be93b"
+  },
+  "v2": {
+    "passed": 7,
+    "total": 16,
+    "original_cases_passed": 5,
+    "original_cases_total": 13,
+    "held_out_passed": 2,
+    "hold_cases_passed": 4,
+    "hold_cases_total": 4,
+    "sha256": "114d81ffebf0e4a6585ac84d4d5c023367fa81265ad56ec002aaa9b05f19f0dc"
+  },
+  "native_v2": {
+    "status": "PASS",
+    "profiles": 10,
+    "skill_assignments": 43,
+    "resolved_cli_and_api_toolsets": "empty",
+    "sha256": "02896226d5295b2c8157760e29b74f4e9ca1a757fd4cbe83933d96aa5575ba7e"
+  },
+  "limitations": [
+    "Synthetic local model decision/owner checks, not Hermes chat or tool execution.",
+    "Console displayed replacement characters in Polish prompts; encoding fidelity must be repaired and verified before definitive comparative scoring.",
+    "No independent grading, end-to-end delegation, production tool access or UI activation.",
+    "Live update marker observed; no live profile changed."
+  ],
+  "release": "HOLD"
+}

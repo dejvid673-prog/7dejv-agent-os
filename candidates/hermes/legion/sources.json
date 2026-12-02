@@ -1,0 +1,1559 @@
+{
+  "scope": "public organisation metadata inventory and selected pinned files; not exhaustive code review",
+  "as_of_utc": "2026-12-02T10:15:58.619585+00:00",
+  "public_repos": 118,
+  "selected_repos": 24,
+  "fetched_files": 42,
+  "organization": [
+    {
+      "name": "PySvelte",
+      "branch": "master",
+      "archived": true,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2021-12-22T04:18:09Z",
+      "url": "https://github.com/anthropics/PySvelte"
+    },
+    {
+      "name": "hh-rlhf",
+      "branch": "master",
+      "archived": true,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2025-06-17T15:43:37Z",
+      "url": "https://github.com/anthropics/hh-rlhf"
+    },
+    {
+      "name": "toy-models-of-superposition",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2022-09-14T01:31:00Z",
+      "url": "https://github.com/anthropics/toy-models-of-superposition"
+    },
+    {
+      "name": "ConstitutionalHarmlessnessPaper",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2022-12-21T21:05:34Z",
+      "url": "https://github.com/anthropics/ConstitutionalHarmlessnessPaper"
+    },
+    {
+      "name": "evals",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "CC-BY-4.0",
+      "pushed_at": "2024-07-02T07:36:39Z",
+      "url": "https://github.com/anthropics/evals"
+    },
+    {
+      "name": "sse-starlette",
+      "branch": "master",
+      "archived": false,
+      "fork": true,
+      "license": "BSD-3-Clause",
+      "pushed_at": "2022-12-27T16:06:16Z",
+      "url": "https://github.com/anthropics/sse-starlette"
+    },
+    {
+      "name": "anthropic-sdk-python",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T16:38:54Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-python"
+    },
+    {
+      "name": "anthropic-sdk-typescript",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T16:39:22Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript"
+    },
+    {
+      "name": "s5cmd",
+      "branch": "master",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2026-05-19T18:38:42Z",
+      "url": "https://github.com/anthropics/s5cmd"
+    },
+    {
+      "name": "triton",
+      "branch": "main",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "pushed_at": "2025-09-17T21:09:21Z",
+      "url": "https://github.com/anthropics/triton"
+    },
+    {
+      "name": "hypercorn",
+      "branch": "main",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "pushed_at": "2026-01-12T17:07:30Z",
+      "url": "https://github.com/anthropics/hypercorn"
+    },
+    {
+      "name": "anthropic-tokenizer-typescript",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2024-03-04T18:30:41Z",
+      "url": "https://github.com/anthropics/anthropic-tokenizer-typescript"
+    },
+    {
+      "name": "DecompositionFaithfulnessPaper",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2023-07-17T20:06:42Z",
+      "url": "https://github.com/anthropics/DecompositionFaithfulnessPaper"
+    },
+    {
+      "name": "claude-cookbooks",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2026-11-20T22:16:45Z",
+      "url": "https://github.com/anthropics/claude-cookbooks"
+    },
+    {
+      "name": "anthropic-retrieval-demo",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2024-06-30T19:18:19Z",
+      "url": "https://github.com/anthropics/anthropic-retrieval-demo"
+    },
+    {
+      "name": "anthropic-bedrock-python",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2024-02-13T17:40:28Z",
+      "url": "https://github.com/anthropics/anthropic-bedrock-python"
+    },
+    {
+      "name": "anthropic-bedrock-typescript",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2024-02-14T00:12:37Z",
+      "url": "https://github.com/anthropics/anthropic-bedrock-typescript"
+    },
+    {
+      "name": "cfaulthandler",
+      "branch": "main",
+      "archived": false,
+      "fork": true,
+      "license": null,
+      "pushed_at": "2025-09-17T05:08:34Z",
+      "url": "https://github.com/anthropics/cfaulthandler"
+    },
+    {
+      "name": "python-tblib",
+      "branch": "master",
+      "archived": false,
+      "fork": true,
+      "license": "BSD-2-Clause",
+      "pushed_at": "2023-10-06T19:31:24Z",
+      "url": "https://github.com/anthropics/python-tblib"
+    },
+    {
+      "name": "anthropic-tools",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2024-11-04T23:34:50Z",
+      "url": "https://github.com/anthropics/anthropic-tools"
+    },
+    {
+      "name": "blobfile",
+      "branch": "master",
+      "archived": false,
+      "fork": false,
+      "license": "Unlicense",
+      "pushed_at": "2024-02-02T00:07:02Z",
+      "url": "https://github.com/anthropics/blobfile"
+    },
+    {
+      "name": "sleeper-agents-paper",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2024-03-09T04:14:31Z",
+      "url": "https://github.com/anthropics/sleeper-agents-paper"
+    },
+    {
+      "name": "prompt-eng-interactive-tutorial",
+      "branch": "master",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2026-08-28T05:31:39Z",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial"
+    },
+    {
+      "name": "swift-markdown-ui",
+      "branch": "main",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "pushed_at": "2025-01-28T06:35:09Z",
+      "url": "https://github.com/anthropics/swift-markdown-ui"
+    },
+    {
+      "name": "courses",
+      "branch": "master",
+      "archived": true,
+      "fork": false,
+      "license": "NOASSERTION",
+      "pushed_at": "2026-08-28T09:37:03Z",
+      "url": "https://github.com/anthropics/courses"
+    },
+    {
+      "name": "sycophancy-to-subterfuge-paper",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2024-09-05T01:27:39Z",
+      "url": "https://github.com/anthropics/sycophancy-to-subterfuge-paper"
+    },
+    {
+      "name": "anthropic-sdk-go",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T16:38:49Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-go"
+    },
+    {
+      "name": "claude-quickstarts",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2026-11-06T19:37:57Z",
+      "url": "https://github.com/anthropics/claude-quickstarts"
+    },
+    {
+      "name": "rogue-deploy-eval",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2025-01-21T14:20:23Z",
+      "url": "https://github.com/anthropics/rogue-deploy-eval"
+    },
+    {
+      "name": "anthropic-sdk-java",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T16:41:55Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-java"
+    },
+    {
+      "name": "orjson",
+      "branch": "anthropic-3.11.7",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-08-10T00:15:03Z",
+      "url": "https://github.com/anthropics/orjson"
+    },
+    {
+      "name": "claude-code",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2026-12-02T01:06:12Z",
+      "url": "https://github.com/anthropics/claude-code"
+    },
+    {
+      "name": "devcontainer-features",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2025-12-16T00:11:22Z",
+      "url": "https://github.com/anthropics/devcontainer-features"
+    },
+    {
+      "name": "anthropic-sdk-ruby",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T16:39:25Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-ruby"
+    },
+    {
+      "name": "attribution-graphs-frontend",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2025-03-27T21:42:28Z",
+      "url": "https://github.com/anthropics/attribution-graphs-frontend"
+    },
+    {
+      "name": "redis-py",
+      "branch": "master",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2025-11-24T18:25:39Z",
+      "url": "https://github.com/anthropics/redis-py"
+    },
+    {
+      "name": "github-mcp-server",
+      "branch": "main",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "pushed_at": "2025-12-09T19:28:54Z",
+      "url": "https://github.com/anthropics/github-mcp-server"
+    },
+    {
+      "name": "claude-code-base-action",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2026-12-01T22:13:27Z",
+      "url": "https://github.com/anthropics/claude-code-base-action"
+    },
+    {
+      "name": "claude-code-action",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2026-12-01T22:20:16Z",
+      "url": "https://github.com/anthropics/claude-code-action"
+    },
+    {
+      "name": "claude-agent-sdk-python",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2026-12-01T22:13:05Z",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python"
+    },
+    {
+      "name": "homebrew-claude",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2025-07-11T22:01:29Z",
+      "url": "https://github.com/anthropics/homebrew-claude"
+    },
+    {
+      "name": "claude-code-monitoring-guide",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2025-07-29T05:21:27Z",
+      "url": "https://github.com/anthropics/claude-code-monitoring-guide"
+    },
+    {
+      "name": "claude-code-security-review",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2026-02-11T18:01:23Z",
+      "url": "https://github.com/anthropics/claude-code-security-review"
+    },
+    {
+      "name": "anthropic-sdk-php",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T16:39:21Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-php"
+    },
+    {
+      "name": "anthropic-sdk-csharp",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T16:43:29Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-csharp"
+    },
+    {
+      "name": "beam",
+      "branch": "anthropic-2.71.0",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-06-15T05:38:48Z",
+      "url": "https://github.com/anthropics/beam"
+    },
+    {
+      "name": "apitools",
+      "branch": "anthropic-0.5.32",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2025-09-03T00:52:15Z",
+      "url": "https://github.com/anthropics/apitools"
+    },
+    {
+      "name": "claude-agent-sdk-demos",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2026-08-27T16:40:18Z",
+      "url": "https://github.com/anthropics/claude-agent-sdk-demos"
+    },
+    {
+      "name": "skills",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2026-12-01T23:11:29Z",
+      "url": "https://github.com/anthropics/skills"
+    },
+    {
+      "name": "claude-agent-sdk-typescript",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2026-12-01T22:12:24Z",
+      "url": "https://github.com/anthropics/claude-agent-sdk-typescript"
+    },
+    {
+      "name": "rclone",
+      "branch": "master",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "pushed_at": "2025-10-09T14:40:47Z",
+      "url": "https://github.com/anthropics/rclone"
+    },
+    {
+      "name": "torchtyping",
+      "branch": "anthropic-0.1.5",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2025-10-06T17:17:03Z",
+      "url": "https://github.com/anthropics/torchtyping"
+    },
+    {
+      "name": "life-sciences",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2026-11-20T22:16:50Z",
+      "url": "https://github.com/anthropics/life-sciences"
+    },
+    {
+      "name": "sandbox-runtime",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T07:33:25Z",
+      "url": "https://github.com/anthropics/sandbox-runtime"
+    },
+    {
+      "name": "political-neutrality-eval",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "CC-BY-4.0",
+      "pushed_at": "2025-11-13T19:57:06Z",
+      "url": "https://github.com/anthropics/political-neutrality-eval"
+    },
+    {
+      "name": "claude-plugins-official",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T07:43:51Z",
+      "url": "https://github.com/anthropics/claude-plugins-official"
+    },
+    {
+      "name": "riv2025-long-horizon-coding-agent-demo",
+      "branch": "main",
+      "archived": true,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-05-07T17:58:36Z",
+      "url": "https://github.com/anthropics/riv2025-long-horizon-coding-agent-demo"
+    },
+    {
+      "name": "model-cards",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2025-12-05T16:15:15Z",
+      "url": "https://github.com/anthropics/model-cards"
+    },
+    {
+      "name": "claude-ai-mcp",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "pushed_at": "2026-06-08T08:48:05Z",
+      "url": "https://github.com/anthropics/claude-ai-mcp"
+    },
+    {
+      "name": "httpcore",
+      "branch": "anthropic-1.0.9",
+      "archived": false,
+      "fork": true,
+      "license": "BSD-3-Clause",
+      "pushed_at": "2026-08-05T17:38:58Z",
+      "url": "https://github.com/anthropics/httpcore"
+    },
+    {
+      "name": "healthcare",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2026-11-20T22:37:36Z",
+      "url": "https://github.com/anthropics/healthcare"
+    },
+    {
+      "name": "tailscale-hint-extension",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2025-12-29T20:25:38Z",
+      "url": "https://github.com/anthropics/tailscale-hint-extension"
+    },
+    {
+      "name": "original_performance_takehome",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2026-01-22T01:11:08Z",
+      "url": "https://github.com/anthropics/original_performance_takehome"
+    },
+    {
+      "name": "claude-constitution",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "CC0-1.0",
+      "pushed_at": "2026-01-29T00:07:10Z",
+      "url": "https://github.com/anthropics/claude-constitution"
+    },
+    {
+      "name": "anthropic-cli",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T16:55:32Z",
+      "url": "https://github.com/anthropics/anthropic-cli"
+    },
+    {
+      "name": "homebrew-tap",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2026-12-01T17:12:39Z",
+      "url": "https://github.com/anthropics/homebrew-tap"
+    },
+    {
+      "name": "knowledge-work-plugins",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T07:38:15Z",
+      "url": "https://github.com/anthropics/knowledge-work-plugins"
+    },
+    {
+      "name": "nix-eval-jobs",
+      "branch": "main",
+      "archived": false,
+      "fork": true,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-01-14T11:59:31Z",
+      "url": "https://github.com/anthropics/nix-eval-jobs"
+    },
+    {
+      "name": "claudes-c-compiler",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "CC0-1.0",
+      "pushed_at": "2026-02-05T17:14:51Z",
+      "url": "https://github.com/anthropics/claudes-c-compiler"
+    },
+    {
+      "name": "argo-cd",
+      "branch": "master",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-08-20T03:00:32Z",
+      "url": "https://github.com/anthropics/argo-cd"
+    },
+    {
+      "name": "maestro",
+      "branch": "main",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-01-14T18:48:01Z",
+      "url": "https://github.com/anthropics/maestro"
+    },
+    {
+      "name": "financial-services",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-30T17:11:37Z",
+      "url": "https://github.com/anthropics/financial-services"
+    },
+    {
+      "name": "agent-sdk-workshop",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-03-05T21:28:08Z",
+      "url": "https://github.com/anthropics/agent-sdk-workshop"
+    },
+    {
+      "name": "buffa",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-27T20:34:56Z",
+      "url": "https://github.com/anthropics/buffa"
+    },
+    {
+      "name": "tokio",
+      "branch": "anthropic-1.52.3",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "pushed_at": "2026-09-25T05:13:07Z",
+      "url": "https://github.com/anthropics/tokio"
+    },
+    {
+      "name": "terragrunt",
+      "branch": "main",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "pushed_at": "2026-03-23T14:54:27Z",
+      "url": "https://github.com/anthropics/terragrunt"
+    },
+    {
+      "name": "claude-plugins-community",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T21:42:02Z",
+      "url": "https://github.com/anthropics/claude-plugins-community"
+    },
+    {
+      "name": "claude-desktop-buddy",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "pushed_at": "2026-04-16T23:25:07Z",
+      "url": "https://github.com/anthropics/claude-desktop-buddy"
+    },
+    {
+      "name": "claude-for-legal",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-30T11:47:15Z",
+      "url": "https://github.com/anthropics/claude-for-legal"
+    },
+    {
+      "name": "headvis",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-05-04T20:21:11Z",
+      "url": "https://github.com/anthropics/headvis"
+    },
+    {
+      "name": "cwc-long-running-agents",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-05-13T00:54:43Z",
+      "url": "https://github.com/anthropics/cwc-long-running-agents"
+    },
+    {
+      "name": "cwc-workshops",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-04T18:53:17Z",
+      "url": "https://github.com/anthropics/cwc-workshops"
+    },
+    {
+      "name": "swift-markdown",
+      "branch": "main",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-05-08T15:40:46Z",
+      "url": "https://github.com/anthropics/swift-markdown"
+    },
+    {
+      "name": "html-effectiveness",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2026-07-03T17:37:46Z",
+      "url": "https://github.com/anthropics/html-effectiveness"
+    },
+    {
+      "name": "scone-bench",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-05-19T03:42:55Z",
+      "url": "https://github.com/anthropics/scone-bench"
+    },
+    {
+      "name": "cargo-nix-plugin",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-10-16T22:46:02Z",
+      "url": "https://github.com/anthropics/cargo-nix-plugin"
+    },
+    {
+      "name": "ClaudeForFoundationModels",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-10-07T20:01:30Z",
+      "url": "https://github.com/anthropics/ClaudeForFoundationModels"
+    },
+    {
+      "name": "defending-code-reference-harness",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "pushed_at": "2026-08-06T21:42:09Z",
+      "url": "https://github.com/anthropics/defending-code-reference-harness"
+    },
+    {
+      "name": "riegeli-rs",
+      "branch": "anthropic-next",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-12T04:17:48Z",
+      "url": "https://github.com/anthropics/riegeli-rs"
+    },
+    {
+      "name": "leptos-chartistry",
+      "branch": "master",
+      "archived": false,
+      "fork": true,
+      "license": "MPL-2.0",
+      "pushed_at": "2026-01-23T01:27:36Z",
+      "url": "https://github.com/anthropics/leptos-chartistry"
+    },
+    {
+      "name": "launch-your-agent",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-09-23T07:36:41Z",
+      "url": "https://github.com/anthropics/launch-your-agent"
+    },
+    {
+      "name": "claude-tag-plugins",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-23T08:58:23Z",
+      "url": "https://github.com/anthropics/claude-tag-plugins"
+    },
+    {
+      "name": "jacobian-lens",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-10-10T08:22:51Z",
+      "url": "https://github.com/anthropics/jacobian-lens"
+    },
+    {
+      "name": "code-migration-kit-with-claude-code",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "pushed_at": "2026-07-08T15:00:59Z",
+      "url": "https://github.com/anthropics/code-migration-kit-with-claude-code"
+    },
+    {
+      "name": "k12-teacher-skills",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T20:41:58Z",
+      "url": "https://github.com/anthropics/k12-teacher-skills"
+    },
+    {
+      "name": "rayon",
+      "branch": "main",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-09-25T05:13:09Z",
+      "url": "https://github.com/anthropics/rayon"
+    },
+    {
+      "name": "cryptography-research-demo",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-07-29T17:16:09Z",
+      "url": "https://github.com/anthropics/cryptography-research-demo"
+    },
+    {
+      "name": "oncall-kit",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-08-06T19:11:35Z",
+      "url": "https://github.com/anthropics/oncall-kit"
+    },
+    {
+      "name": "formal-math",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T09:53:50Z",
+      "url": "https://github.com/anthropics/formal-math"
+    },
+    {
+      "name": "OpenROAD-flow-scripts",
+      "branch": "master",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "pushed_at": "2026-08-12T22:06:52Z",
+      "url": "https://github.com/anthropics/OpenROAD-flow-scripts"
+    },
+    {
+      "name": "amulet2",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2026-08-15T23:59:43Z",
+      "url": "https://github.com/anthropics/amulet2"
+    },
+    {
+      "name": "mockturtle",
+      "branch": "master",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "pushed_at": "2026-08-16T00:09:50Z",
+      "url": "https://github.com/anthropics/mockturtle"
+    },
+    {
+      "name": "claude-tag-wif-gateway-sample",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-03T13:12:33Z",
+      "url": "https://github.com/anthropics/claude-tag-wif-gateway-sample"
+    },
+    {
+      "name": "xls",
+      "branch": "main",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-08-19T08:09:05Z",
+      "url": "https://github.com/anthropics/xls"
+    },
+    {
+      "name": "axt-verify",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-23T14:55:54Z",
+      "url": "https://github.com/anthropics/axt-verify"
+    },
+    {
+      "name": "commerce-agents",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-24T01:35:22Z",
+      "url": "https://github.com/anthropics/commerce-agents"
+    },
+    {
+      "name": "fermats-last-theorem",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-09-24T14:06:42Z",
+      "url": "https://github.com/anthropics/fermats-last-theorem"
+    },
+    {
+      "name": "mythos-5-incident-transcript",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2026-09-09T18:47:23Z",
+      "url": "https://github.com/anthropics/mythos-5-incident-transcript"
+    },
+    {
+      "name": "raft-rs",
+      "branch": "master",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-09-25T05:13:04Z",
+      "url": "https://github.com/anthropics/raft-rs"
+    },
+    {
+      "name": "claude-for-financial-advisors",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-30T22:51:15Z",
+      "url": "https://github.com/anthropics/claude-for-financial-advisors"
+    },
+    {
+      "name": "uplifting-biomolecular-modeling",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-24T05:10:01Z",
+      "url": "https://github.com/anthropics/uplifting-biomolecular-modeling"
+    },
+    {
+      "name": "serde-saphyr",
+      "branch": "master",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-09-24T19:08:04Z",
+      "url": "https://github.com/anthropics/serde-saphyr"
+    },
+    {
+      "name": "claude-code-playground",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-30T23:58:12Z",
+      "url": "https://github.com/anthropics/claude-code-playground"
+    },
+    {
+      "name": "snix",
+      "branch": "canon",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "pushed_at": "2026-10-07T23:39:51Z",
+      "url": "https://github.com/anthropics/snix"
+    },
+    {
+      "name": "oss-scanner",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T08:37:46Z",
+      "url": "https://github.com/anthropics/oss-scanner"
+    },
+    {
+      "name": "single-agent-loop-kit",
+      "branch": "release",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-10-21T13:14:57Z",
+      "url": "https://github.com/anthropics/single-agent-loop-kit"
+    },
+    {
+      "name": "FlashProve",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "pushed_at": "2026-10-30T21:00:23Z",
+      "url": "https://github.com/anthropics/FlashProve"
+    },
+    {
+      "name": "art-paper-data",
+      "branch": "main",
+      "archived": false,
+      "fork": false,
+      "license": "CC-BY-4.0",
+      "pushed_at": "2026-11-16T17:20:12Z",
+      "url": "https://github.com/anthropics/art-paper-data"
+    }
+  ],
+  "selected": [
+    {
+      "name": "skills",
+      "branch": "main",
+      "license_metadata": null,
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 5547,
+          "sha256": "1fca448ca17ccf901bd068c661209b15300bc5be3f039ba1a616c3a13a374ccb",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/skills/blob/6e83444ffacecd38b93d1be8381967de84a427f6/README.md"
+        },
+        {
+          "path": "skills/skill-creator/SKILL.md",
+          "bytes": 33168,
+          "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/skills/blob/6e83444ffacecd38b93d1be8381967de84a427f6/skills/skill-creator/SKILL.md"
+        },
+        {
+          "path": "skills/claude-api/shared/agent-design.md",
+          "bytes": 8736,
+          "sha256": "9960728faf6976a2ddfceed02ed72af122d3b2558af573a9a0ea207b3adec2bc",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/skills/blob/6e83444ffacecd38b93d1be8381967de84a427f6/skills/claude-api/shared/agent-design.md"
+        },
+        {
+          "path": "skills/claude-api/shared/managed-agents-multiagent.md",
+          "bytes": 75277,
+          "sha256": "567fcf1f6d04ecc15fcb27d8a2cb7912b005068d81a8119928c6066d84899aa1",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/skills/blob/6e83444ffacecd38b93d1be8381967de84a427f6/skills/claude-api/shared/managed-agents-multiagent.md"
+        }
+      ],
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6"
+    },
+    {
+      "name": "claude-agent-sdk-python",
+      "branch": "main",
+      "license_metadata": "MIT",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 13236,
+          "sha256": "bcfd3fc77289f9cb17db7842a21ff2f0d93004a1b510b4666d4680150579a0a4",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-agent-sdk-python/blob/c34ea6b06cd1bf820371297b8e82836fca0faa60/README.md"
+        }
+      ],
+      "commit": "c34ea6b06cd1bf820371297b8e82836fca0faa60"
+    },
+    {
+      "name": "claude-agent-sdk-typescript",
+      "branch": "main",
+      "license_metadata": null,
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 2502,
+          "sha256": "d7f8965afea6198e0448bb8a3f3e0806d4dd6cfb3696cab21b1ee36faaef2065",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-agent-sdk-typescript/blob/897340f74c6ddab978d9a92ba79ba92e86c888b0/README.md"
+        }
+      ],
+      "commit": "897340f74c6ddab978d9a92ba79ba92e86c888b0"
+    },
+    {
+      "name": "claude-agent-sdk-demos",
+      "branch": "main",
+      "license_metadata": null,
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3514,
+          "sha256": "845e60ae50cd485cec3d2d69e354f70798edc839a1bb8481ec75f54e2ba651b4",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-agent-sdk-demos/blob/826b268506a5f3707623c9e6140b200befcbebae/README.md"
+        },
+        {
+          "path": "research-agent/README.md",
+          "bytes": 3374,
+          "sha256": "c87ab0408f7e682e66865be0a08074e1861f30c5330d4b30bb432b2445858b66",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-agent-sdk-demos/blob/826b268506a5f3707623c9e6140b200befcbebae/research-agent/README.md"
+        },
+        {
+          "path": "research-agent/research_agent/prompts/lead_agent.txt",
+          "bytes": 7963,
+          "sha256": "ea4f3e26f08bccbbffafd3cc2d8221959353b111ed33509ccf97f020a47efba4",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-agent-sdk-demos/blob/826b268506a5f3707623c9e6140b200befcbebae/research-agent/research_agent/prompts/lead_agent.txt"
+        }
+      ],
+      "commit": "826b268506a5f3707623c9e6140b200befcbebae"
+    },
+    {
+      "name": "claude-cookbooks",
+      "branch": "main",
+      "license_metadata": "MIT",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 6250,
+          "sha256": "c163defae6a7d7d92b24d79f2817fdcf03c95a954d98305f28cd9dca87617bb0",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/README.md"
+        },
+        {
+          "path": "patterns/agents/README.md",
+          "bytes": 848,
+          "sha256": "2425d60f34e1b071ac958d187a54e76b126bbd08517ba9f4377ec3304191c3db",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/patterns/agents/README.md"
+        },
+        {
+          "path": "claude_agent_sdk/README.md",
+          "bytes": 13911,
+          "sha256": "fe8becc6abbcff0b157ab37c9ee0414909b38d48068667b7fbb0c60510d45bf3",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/claude_agent_sdk/README.md"
+        },
+        {
+          "path": "managed_agents/README.md",
+          "bytes": 10693,
+          "sha256": "3c36d4c83ccf0a009d7b45e0f02f1900b6025b76cf1dce50e1fa2b0edb870c17",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents/README.md"
+        },
+        {
+          "path": "registry.yaml",
+          "bytes": 34873,
+          "sha256": "54717cd1ee6c40d37dc9771ab67b4e900476c0a1808c69a0d3e32a03d436c7b0",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/registry.yaml"
+        }
+      ],
+      "commit": "8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3"
+    },
+    {
+      "name": "claude-quickstarts",
+      "branch": "main",
+      "license_metadata": "MIT",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 10677,
+          "sha256": "31ffa71fb816f08beb39b5c387fa5b8d1c1edcd52e0905b7f53992e8d92ad5ea",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-quickstarts/blob/4a4224bdf0e9cfb3332167b69c90457403813625/README.md"
+        }
+      ],
+      "commit": "4a4224bdf0e9cfb3332167b69c90457403813625"
+    },
+    {
+      "name": "agent-sdk-workshop",
+      "branch": "main",
+      "license_metadata": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3948,
+          "sha256": "88ab446155e9d50c33fde9602a4cc2ef13e578a2f1afd495c1ee50aa66a26b58",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/agent-sdk-workshop/blob/a273fbe2b3776d84cf29f025927d71dcc0982c9f/README.md"
+        },
+        {
+          "path": "01-guided-demo/GUIDE.md",
+          "bytes": 12524,
+          "sha256": "31e72049c56dddd28c13eaf551bcc493ce0ee4315611596869f73222617035e8",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/agent-sdk-workshop/blob/a273fbe2b3776d84cf29f025927d71dcc0982c9f/01-guided-demo/GUIDE.md"
+        }
+      ],
+      "commit": "a273fbe2b3776d84cf29f025927d71dcc0982c9f"
+    },
+    {
+      "name": "single-agent-loop-kit",
+      "branch": "release",
+      "license_metadata": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 9332,
+          "sha256": "eff8580025e4b857ab051e28486861a075d6fa5a938c75f2fede6d618bc8f89c",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/single-agent-loop-kit/blob/c43796287b83bec847db923f07131d1cc8de750d/README.md"
+        },
+        {
+          "path": "skill/SKILL.md",
+          "bytes": 14403,
+          "sha256": "51626cf4f3b6b1890581634792ad5ada4315dc70fe9d5746314a0ccf3ff4f038",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/single-agent-loop-kit/blob/c43796287b83bec847db923f07131d1cc8de750d/skill/SKILL.md"
+        },
+        {
+          "path": "reference_loop/loop.py",
+          "bytes": 14276,
+          "sha256": "3f533287b3f72c9c2ad2af2dd721fc7dfc1f5952bef3acd5a2b5f75caac41b0c",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/single-agent-loop-kit/blob/c43796287b83bec847db923f07131d1cc8de750d/reference_loop/loop.py"
+        },
+        {
+          "path": "skill/steps/00-audit.md",
+          "bytes": 8298,
+          "sha256": "51c462eed5b135fb3323c37e661c6aeeb5777374217cff24ec4937e898cce275",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/single-agent-loop-kit/blob/c43796287b83bec847db923f07131d1cc8de750d/skill/steps/00-audit.md"
+        }
+      ],
+      "commit": "c43796287b83bec847db923f07131d1cc8de750d"
+    },
+    {
+      "name": "knowledge-work-plugins",
+      "branch": "main",
+      "license_metadata": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 6109,
+          "sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/blob/7c79abd1e3d642ae1c56c128d65c9e818d121c33/README.md"
+        },
+        {
+          "path": "small-business/skills/build-agent/SKILL.md",
+          "bytes": 6572,
+          "sha256": "1d67eef47a09e4d26563cf02599ae87970d4e66dadd6e07510745b444b333812",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/blob/7c79abd1e3d642ae1c56c128d65c9e818d121c33/small-business/skills/build-agent/SKILL.md"
+        },
+        {
+          "path": "operations/README.md",
+          "bytes": 5377,
+          "sha256": "1f3ac674cfa7d89057dad669c7fc2a23fd633d094e9a6e949f627cedebf622d9",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/blob/7c79abd1e3d642ae1c56c128d65c9e818d121c33/operations/README.md"
+        }
+      ],
+      "commit": "7c79abd1e3d642ae1c56c128d65c9e818d121c33"
+    },
+    {
+      "name": "commerce-agents",
+      "branch": "main",
+      "license_metadata": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 11878,
+          "sha256": "98357687d32ff05a6e1c723263196e1de405d7f28c63ee361467f6ba7a2bf2c0",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/commerce-agents/blob/fd4d59224ab96b43c6dc6888207c67b3bd5a24cf/README.md"
+        },
+        {
+          "path": "commerce-common/README.md",
+          "bytes": 2582,
+          "sha256": "81d38be97a9f87f5d7ae8593b786fc27e753e4c61447887028c916b2a2b8760c",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/commerce-agents/blob/fd4d59224ab96b43c6dc6888207c67b3bd5a24cf/commerce-common/README.md"
+        },
+        {
+          "path": "CLAUDE.md",
+          "bytes": 3815,
+          "sha256": "59f84234d9eab7067ef53d093b593a604188ab3772e66e72fe0488bc493448c8",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/commerce-agents/blob/fd4d59224ab96b43c6dc6888207c67b3bd5a24cf/CLAUDE.md"
+        }
+      ],
+      "commit": "fd4d59224ab96b43c6dc6888207c67b3bd5a24cf"
+    },
+    {
+      "name": "cwc-long-running-agents",
+      "branch": "main",
+      "license_metadata": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 13668,
+          "sha256": "92d5d7ad04840580ac83d772173506381d9d44c7e2c358550ab219b2ef1567d1",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/cwc-long-running-agents/blob/ad107a974bced5244f74dd283dbf2bfd3baee3a1/README.md"
+        }
+      ],
+      "commit": "ad107a974bced5244f74dd283dbf2bfd3baee3a1"
+    },
+    {
+      "name": "claude-code",
+      "branch": "main",
+      "license_metadata": null,
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 2867,
+          "sha256": "07445fe9698dd4e038fa5b30ea3bde5f8f1480068b2f275fdd20725cecda0a6c",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-code/blob/cd0d917542f2e5047352fc0bd7a1a488605d039a/README.md"
+        }
+      ],
+      "commit": "cd0d917542f2e5047352fc0bd7a1a488605d039a"
+    },
+    {
+      "name": "claude-plugins-official",
+      "branch": "main",
+      "license_metadata": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 4794,
+          "sha256": "de7c98e1604f1f851242371ded19c79eb6071883cdb68ef00c01525e8044c4b1",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-plugins-official/blob/9555ab2ea7f859f614e6302923fc9a4b559c3f99/README.md"
+        }
+      ],
+      "commit": "9555ab2ea7f859f614e6302923fc9a4b559c3f99"
+    },
+    {
+      "name": "claude-code-action",
+      "branch": "main",
+      "license_metadata": "MIT",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 4896,
+          "sha256": "a381c47399445c97480d025a406f485644fdd5f4f7ffd880be0567ac2f7b4640",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-code-action/blob/9f8ede8e419ef9c96137a6e6da7e943d25a08412/README.md"
+        }
+      ],
+      "commit": "9f8ede8e419ef9c96137a6e6da7e943d25a08412"
+    },
+    {
+      "name": "claude-code-security-review",
+      "branch": "main",
+      "license_metadata": "MIT",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 8600,
+          "sha256": "c1196d0afd277b37da423b17043723e7c0fa21517504cc554e62971a4fedef51",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-code-security-review/blob/0c6a49f1fa56a1d472575da86a94dbc1edb78eda/README.md"
+        }
+      ],
+      "commit": "0c6a49f1fa56a1d472575da86a94dbc1edb78eda"
+    },
+    {
+      "name": "launch-your-agent",
+      "branch": "main",
+      "license_metadata": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 2737,
+          "sha256": "68ef847b2b839d9b5d612cba7e744aff3e6fa6b792ce18234ee72cc84c46ead5",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/launch-your-agent/blob/d5d0ffbca3abe857478165a7c48f4cfc39a50920/README.md"
+        },
+        {
+          "path": "cma-primitives.md",
+          "bytes": 32229,
+          "sha256": "26b12b1c9cb63986a45097d0df5dd44397249dbc2b0e3810a4c4878c1c734cd8",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/launch-your-agent/blob/d5d0ffbca3abe857478165a7c48f4cfc39a50920/cma-primitives.md"
+        }
+      ],
+      "commit": "d5d0ffbca3abe857478165a7c48f4cfc39a50920"
+    },
+    {
+      "name": "oncall-kit",
+      "branch": "main",
+      "license_metadata": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 20937,
+          "sha256": "f2897c9f0ecd8d14f6058391679fac7cfc34b5896ef3a163bdaf7917e02a0aca",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/oncall-kit/blob/c03282cd5381a5a2e12e32bfb3c8957d52ce01f1/README.md"
+        }
+      ],
+      "commit": "c03282cd5381a5a2e12e32bfb3c8957d52ce01f1"
+    },
+    {
+      "name": "life-sciences",
+      "branch": "main",
+      "license_metadata": null,
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 2172,
+          "sha256": "5ca8ef7a1a0ff37dc8aad30199828d150061b1952e0d4f9f15599479a4b9d5a7",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/life-sciences/blob/b39023a486b5b8ae97a5aa4cc2913dd6d5a3951c/README.md"
+        }
+      ],
+      "commit": "b39023a486b5b8ae97a5aa4cc2913dd6d5a3951c"
+    },
+    {
+      "name": "evals",
+      "branch": "main",
+      "license_metadata": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 4180,
+          "sha256": "0ef551e8ba740045f320a7f459a4b3809c4ec269b4092aa9ca946872f05909fe",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/evals/blob/84fcc677e52e1902d696c32cd1a6b663e70d3993/README.md"
+        }
+      ],
+      "commit": "84fcc677e52e1902d696c32cd1a6b663e70d3993"
+    },
+    {
+      "name": "sandbox-runtime",
+      "branch": "main",
+      "license_metadata": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 170016,
+          "sha256": "6240f512a1ef9f9952b053379bd67d150b34e0887ca592f41ebd378e79511834",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/sandbox-runtime/blob/0bbebed0aa9a8e628dc4df8bc30293550a1988eb/README.md"
+        }
+      ],
+      "commit": "0bbebed0aa9a8e628dc4df8bc30293550a1988eb"
+    },
+    {
+      "name": "claude-code-monitoring-guide",
+      "branch": "main",
+      "license_metadata": null,
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 2168,
+          "sha256": "1813c797bc9a77694ab3cfcd2125a8ada305c1ef8d29c35cdf47b44a729b2fbc",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/claude-code-monitoring-guide/blob/02777441f2a3fa38a187b57872ca9dc5e0411b48/README.md"
+        }
+      ],
+      "commit": "02777441f2a3fa38a187b57872ca9dc5e0411b48"
+    },
+    {
+      "name": "defending-code-reference-harness",
+      "branch": "main",
+      "license_metadata": "NOASSERTION",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 18804,
+          "sha256": "0a855f4974b8154d0d30491d406a6b1dc4d509d2db463b1305778075fc87a78d",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/defending-code-reference-harness/blob/d3bea6b5793b5f3d59a75ebe69a58efa88383145/README.md"
+        }
+      ],
+      "commit": "d3bea6b5793b5f3d59a75ebe69a58efa88383145"
+    },
+    {
+      "name": "anthropic-sdk-python",
+      "branch": "main",
+      "license_metadata": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 1333,
+          "sha256": "6ff49f4723c1eb500bab6941e2e2d109993580c3ebe318752bd4c88b41f22a1f",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/anthropic-sdk-python/blob/1922395ad21c10fe0a259479411901e3a1be1a95/README.md"
+        }
+      ],
+      "commit": "1922395ad21c10fe0a259479411901e3a1be1a95"
+    },
+    {
+      "name": "anthropic-cli",
+      "branch": "main",
+      "license_metadata": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 9249,
+          "sha256": "ef49de8b1d3347b389d9d60bdde38edf523e581dd83afabc690c18dc0b895eba",
+          "status": "FETCHED",
+          "url": "https://github.com/anthropics/anthropic-cli/blob/8872f9869f06b05e5e69a0d8b716187d379981f3/README.md"
+        }
+      ],
+      "commit": "8872f9869f06b05e5e69a0d8b716187d379981f3"
+    }
+  ]
+}

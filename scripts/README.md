@@ -52,3 +52,7 @@ capability_census.py compares a saved API Markdown inventory with complete MCP d
 ## Browser batch
 
 browser_batch.mjs uses an existing Playwright/Chrome installation for compact DOM projection, bounded offline HTML extraction, synthetic benchmark and dynamic workflow tests, plus a two-page public sandbox smoke test. See [browser pilot](../docs/architecture/BROWSER_BATCH.md). Run node --test tests/test_browser_batch.mjs for pure input-contract checks; browser integration tests need the installed runtime. No new service, login or browser profile reuse.
+
+## Hermes LEGION pilot
+
+package_hermes_legion.py builds credential-free, role-scoped test profile archives from existing canonical and explicitly selected installed skill sources. See [legion](../candidates/hermes/legion/README.md). Never installs to a live Hermes home.
