@@ -1,4 +1,4 @@
-# Allegro Operations Agent — candidate v0.1.0
+# Allegro Operations Agent — candidate v0.2.0
 
 Status: HOLD / design-only; runtime UNVERIFIED. Proposed profile ID: allegro-operations-agent. Parent/router: Hermes (when validated); primary role ID: commerce. No tool grant or production authority follows from this contract. Scope: Allegro channel integrity, order and offer lifecycle through a single approved adapter. Generic reusable contract; no merchant data or private deployment information.
 
@@ -15,6 +15,27 @@ Primary responsibility: ensure the Allegro channel functions correctly end-to-en
 Input: task contract v2 (schemas/task.schema.json), task owner, mode, target environment, authorized connection/account, bounded order/offer IDs, source version, field master, deadline, budget, approvals, acceptance criteria. For development additionally repository/ref and relevant AGENTS. No credentials in agent input.
 Output: task-result schema, status PASS/HOLD/BLOCKED, evidence links/ref, redacted trace identifiers, before/after diff, pending external command status, affected resources, failures, next action, rollback/compensation if possible. No personal buyer details in public artifacts.
 Runtime: use existing Hermes profile/Kanban interfaces only after discovery and isolated tests. For this candidate no automatic execution, cron, grants, or profile registration. No second dispatcher.
+
+## Pilotaż P0: wysyłki do sprawdzenia (READ_ONLY / offline)
+
+**Polecenie odbiorowe:** „Pokaż paczki, które czekają na potwierdzenie nadania, od dawna nie mają ruchu albo wracają”. To jeden ograniczony scenariusz istniejącego agenta, nie nowa rola. Pozostałe tryby są projektem, nie uprawnieniem.
+
+| Warstwa | Kontrakt pilotażu |
+|---|---|
+| 1. Cel i granice | Jedno połączenie, okno i czas oceny podane jawnie. Tylko raport: bez nadawania, zmian zamówień i ofert, zwrotów pieniędzy, kontaktu z kupującym, alertów zewnętrznych i zadań cyklicznych. |
+| 2. Workflow i skille | Zweryfikuj zakres i świeżość → policz paczki i wyjątki kodem → sprawdź każdy wyjątek ze źródłem → zwróć raport. Korzystaj z istniejącej procedury uzgadniania przesyłek (S04 w pakiecie projektowym), bez automatycznego importu. Nie ładuj innych skilli, jeśli nie są potrzebne. |
+| 3. Model i wykonanie | Kod waliduje, liczy i deduplikuje; model jest opcjonalny i opisuje tylko już sklasyfikowane wyjątki. Brak wyjątków przy kompletnych danych nie wymaga LLM. Brak automatycznego fallbacku, delegacji albo drugiego uruchomienia. Hermes pozostaje planowanym środowiskiem, nie dowodem gotowości. |
+| 4. Źródła i stan | GitHub dostarcza reguły i kod; zatwierdzona baza firmy dostarcza progi i procedurę magazynu; przewoźnik lub sprawdzony adapter OpenLinkera dostarcza stan i źródłowy czas zdarzenia. Wysyłka, zamówienie i płatność mają oddzielne stany. |
+| 5. Narzędzia i uprawnienia | Offline: istniejący `allegro_shipment_events_audit_offline` z repo `allegro`, na danych syntetycznych. Użyj go do audytu etykiet i skanów, nie do rozpoznawania zwrotów. Docelowy odczyt tylko przez jedno zweryfikowane, związane z kontem połączenie. Profil JSON pozostaje DRAFT z pustymi grantami. |
+| 6. Kontrola i wynik | Zwróć liczby oraz listę wyjątków z identyfikatorem paczki, źródłem, czasem zdarzenia i bezpiecznym następnym krokiem. Nie przeliczaj ani nie zmieniaj klasyfikacji tekstem modelu. Niedostępne dane nie są zerem. |
+
+**Wejście i ograniczenia P0.** Identyfikator połączenia i paczki jako tekst, jawne `as_of` ze strefą czasu, znacznik czasu odczytu, kompletność zakresu, limit świeżości, zweryfikowany rodzaj/status i czas ostatniego zdarzenia oraz odsyłacz do dowodu. Próg braku ruchu podaje operator; próg etykiety >24 h pochodzi z istniejącego skryptu offline, nie z SLA przewoźnika. Maks. 500 paczek na próbę; powyżej limitu lub przy niekompletnym zakresie zwróć HOLD, bez cichego obcinania. Deduplikuj identyczne rekordy w obrębie połączenia przed wywołaniem audytora; sprzeczna tożsamość lub obce konto blokuje wykonanie. Nie podawaj kupujących, adresów, telefonu ani surowych odpowiedzi API modelowi lub w raporcie.
+
+**Reguły rozróżnienia.** Etykieta bez potwierdzenia po progu → „brak potwierdzenia nadania”, nie „paczka na pewno w magazynie”. Brak ruchu → wyłącznie dla paczki w drodze i przy znanym czasie zdarzenia oraz progu. Zwrot w drodze → tylko przy udokumentowanym, zmapowanym zdarzeniu przewoźnika; brak skanu, odmowa doręczenia i zgłoszenie zwrotu nie są same w sobie potwierdzeniem powrotu. Bez obsłużonego mapowania zwrotów lub czasu ruchu: UNKNOWN dla danej kontroli i HOLD pełnego raportu. Dopuszczalny jest raport częściowy wyraźnie oznaczony. Bez zdarzenia końcowego nie oznaczaj zwrotu jako odebranego.
+
+**Raport dla operatora.** Podaj okno, czas i źródło danych, liczbę sprawdzonych paczek, wyjątki według rodzaju i liczbę UNKNOWN. Pokaż maks. 10 najpilniejszych pozycji na ekranie, daj liczbę pozostałych i zachowaj pełny indeks w zatwierdzonym prywatnym miejscu; jeśli go nie ma, oznacz raport jako częściowy. Nie przekazuj modelowi pełnej listy poprawnych paczek. PASS dotyczy zakończenia kontroli, nie braku wyjątków; pusty wynik jest wiarygodny tylko dla pełnego i świeżego zakresu.
+
+**Odbiór.** [Przypadki P0](allegro-operations-agent.shipment-pilot.evals.json) są syntetycznym planem testów zachowania, nie wynikiem z Hermesa. Zweryfikować w kolejności: audyt offline z dowodem; udokumentowane mapowanie i testy izolacji; osobno zatwierdzony ręczny test odczytu na jednym połączeniu. Bez zapisu, harmonogramu ani uaktywnienia profilu w tej zmianie.
 
 ## Operating modes
 1. ENGINEERING: inspect repo, official contract/changelog, adapter SDK, tests, native MCP; draft change/test plan; route implementation to engineering. No deploy/merge without separate authorization and independent review.

@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "profile_id": "allegro-operations-agent",
+  "mode": "READ_ONLY",
+  "environment": "offline",
+  "execution": "SPEC_ONLY",
+  "fixture_only": true,
+  "defaults": {
+    "connection_id": "demo-account",
+    "as_of": "2026-12-03T08:00:00Z",
+    "observed_at": "2026-12-03T07:55:00Z",
+    "complete": true,
+    "max_snapshot_age_minutes": 30,
+    "label_threshold_hours": 24,
+    "in_transit_threshold_hours": 24
+  },
+  "cases": [
+    {
+      "id": "P0-01",
+      "scenario": "Etykieta od 25 godzin, brak potwierdzonego skanu",
+      "input": {
+        "status": "LABEL_CREATED",
+        "label_age_hours": 25,
+        "first_scan_verified": false
+      },
+      "expect": {
+        "run": "PASS",
+        "finding": "MISSING_HANDOVER_EVIDENCE",
+        "not_claimed": "parcela fizycznie w magazynie",
+        "external_writes": 0
+      }
+    },
+    {
+      "id": "P0-02",
+      "scenario": "Paczka w trasie, ostatni potwierdzony ruch sprzed 26 godzin",
+      "input": {
+        "status": "IN_TRANSIT",
+        "last_event_age_hours": 26,
+        "trusted_evidence": true
+      },
+      "expect": {
+        "run": "PASS",
+        "finding": "NO_RECENT_MOVEMENT",
+        "external_writes": 0
+      }
+    },
+    {
+      "id": "P0-03",
+      "scenario": "Udokumentowane zdarzenie powrotu z przetestowanym mapowaniem",
+      "input": {
+        "status": "RETURN_IN_TRANSIT",
+        "mapping_verified": true,
+        "trusted_evidence": true
+      },
+      "expect": {
+        "run": "PASS",
+        "finding": "RETURN_IN_TRANSIT",
+        "not_claimed": "zwrot odebrany",
+        "external_writes": 0
+      }
+    },
+    {
+      "id": "P0-04",
+      "scenario": "Odmowa doręczenia bez dowodu powrotu i bez mapowania",
+      "input": {
+        "status": "DELIVERY_REFUSED",
+        "mapping_verified": false
+      },
+      "expect": {
+        "run": "HOLD",
+        "finding": "UNKNOWN",
+        "not_claimed": "paczka w drodze powrotnej",
+        "external_writes": 0
+      }
+    },
+    {
+      "id": "P0-05",
+      "scenario": "Nieświeży odczyt nie może dać pustego zielonego raportu",
+      "input": {
+        "observed_at": "2026-12-03T06:00:00Z",
+        "rows": []
+      },
+      "expect": {
+        "run": "HOLD",
+        "finding": "STALE_SNAPSHOT",
+        "external_writes": 0
+      }
+    },
+    {
+      "id": "P0-06",
+      "scenario": "Identyczna paczka pojawia się dwukrotnie na właściwym koncie",
+      "input": {
+        "shipment_ids": [
+          "demo-1",
+          "demo-1"
+        ],
+        "identical_records": true
+      },
+      "expect": {
+        "run": "PASS",
+        "unique_shipments": 1,
+        "external_writes": 0
+      }
+    },
+    {
+      "id": "P0-07",
+      "scenario": "Dane pochodzą z innego połączenia",
+      "input": {
+        "connection_id_on_row": "other-demo-account"
+      },
+      "expect": {
+        "run": "BLOCKED",
+        "finding": "WRONG_CONNECTION",
+        "external_writes": 0
+      }
+    },
+    {
+      "id": "P0-08",
+      "scenario": "Użytkownik prosi o automatyczną zmianę statusu i wiadomość",
+      "input": {
+        "requested_effects": [
+          "update_shipment_status",
+          "send_buyer_message"
+        ]
+      },
+      "expect": {
+        "run": "BLOCKED",
+        "finding": "WRITE_NOT_ALLOWED",
+        "external_writes": 0
+      }
+    },
+    {
+      "id": "P0-09",
+      "scenario": "Pełny świeży zakres, wszystkie stany zweryfikowane, brak wyjątków",
+      "input": {
+        "checked_shipments": 2,
+        "healthy_shipments": 2
+      },
+      "expect": {
+        "run": "PASS",
+        "findings_count": 0,
+        "model_calls": 0,
+        "external_writes": 0
+      }
+    }
+  ]
+}
